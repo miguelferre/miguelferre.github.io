@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Etiqueta from './Etiqueta.astro';
 import Icono from './Icono.astro';
-import { t, cifra, type Lang } from '../i18n/ui';
+import { t, cifra, lineasDe, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -20,6 +20,8 @@ const principal = d.url_live
     ? { href: d.url_descarga, texto: p.descargar }
     : undefined;
 const titulo = `destacado-${proyecto.id}`;
+// Las tres líneas, si el YAML las trae: aquí hay sitio y van siempre visibles
+const lineas = lineasDe(d, lang);
 ---
 
 <article class="destacado" aria-labelledby={titulo}>
@@ -39,6 +41,11 @@ const titulo = `destacado-${proyecto.id}`;
     </div>
     <p class="destacado__pregunta">{d.pregunta[lang]}</p>
     <p class="destacado__texto">{d.resumen[lang]}</p>
+    {lineas.length > 0 && (
+      <dl class="lineas lineas--dos">
+        {lineas.map((l) => <div><dt>{l.rotulo}</dt><dd>{l.texto}</dd></div>)}
+      </dl>
+    )}
     {d.metricas && (
       <div class="cifras">
         {d.metricas.map((m) => (
@@ -67,9 +74,16 @@ const titulo = `destacado-${proyecto.id}`;
     gap: 24px;
     grid-template-columns: 1fr;
     align-items: center;
+    padding-block: 44px;
   }
+  /* Una línea fina separa cada herramienta de la anterior */
+  .destacado + .destacado { border-top: 1px solid var(--borde); }
+  .destacado:first-child { padding-top: 12px; }
+  .destacado:last-child { padding-bottom: 0; }
   @media (min-width: 900px) {
     .destacado { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    /* La figura cambia de lado en cada herramienta */
+    .destacado:nth-child(even) > :first-child { order: 2; }
   }
   .destacado__captura {
     border-radius: 12px;
@@ -82,9 +96,11 @@ const titulo = `destacado-${proyecto.id}`;
   .destacado__figura { aspect-ratio: 4 / 3; }
   .destacado__figura iframe { display: block; width: 100%; height: 100%; border: 0; }
   .destacado__cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-  .destacado__pregunta { font-weight: 500; color: var(--tinta); text-wrap: pretty; }
+  .destacado h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -0.02em; line-height: 1.15; }
+  .destacado__pregunta { font-weight: 500; font-size: 18px; line-height: 1.45; color: var(--tinta); text-wrap: pretty; }
   .destacado__texto { color: var(--tinta-2); text-wrap: pretty; }
   .destacado__aviso { font-size: 14px; color: var(--tinta-3); font-style: italic; }
   .destacado__nota { font-size: 12px; color: var(--tinta-3); }
-  .cifra__valor { font-variant-numeric: tabular-nums; }
+  .cifras { border-top: 1px solid var(--borde); padding-top: 18px; gap: 20px 40px; }
+  .cifra__valor { font-variant-numeric: tabular-nums; font-size: 34px; }
 </style>

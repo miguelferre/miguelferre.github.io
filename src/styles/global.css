@@ -38,6 +38,14 @@
   --texto: 'Allo', system-ui, sans-serif;
   --ancho: 1120px;
   --margen: 24px;
+  /* Movimiento (reglas-html, regla 7): entrada 80 / 160 / 240 ms; salida 60 / 120 / 160 ms */
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+  --sombra: 0 1px 2px rgba(31, 29, 43, 0.05), 0 10px 28px rgba(31, 29, 43, 0.09);
+  /* Alto de la cabecera fija: lo usan los anclajes y los títulos que se quedan arriba */
+  --alto-cabecera: 60px;
+  /* «Sobre mí»: columna de títulos y hueco hasta la columna de texto */
+  --col-titulo: 300px;
+  --col-hueco: clamp(32px, 5vw, 72px);
 }
 
 @media (min-width: 720px) {
@@ -46,7 +54,10 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--alto-cabecera) + 16px); }
+
+::selection { background: #d9d2f3; color: var(--tinta); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 
 body {
   margin: 0;
@@ -71,7 +82,7 @@ h1, h2, h3 {
 }
 
 h1 { font-size: clamp(34px, 5vw, 52px); letter-spacing: -0.02em; }
-h2 { font-size: clamp(26px, 3.4vw, 34px); }
+h2 { font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -0.02em; line-height: 1.1; }
 h3 { font-size: 20px; line-height: 1.3; }
 
 p { margin: 0; text-wrap: pretty; }
@@ -82,7 +93,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 .tira {
-  padding-block: 56px;
+  padding-block: clamp(56px, 8vw, 104px);
 }
 
 .tira--papel {
@@ -92,12 +103,16 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 .entradilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--acento);
 }
+.entradilla::before { content: ''; width: 24px; height: 1px; background: currentColor; }
 
 .subtitulo {
   font-size: clamp(17px, 2vw, 22px);
@@ -126,10 +141,12 @@ p { margin: 0; text-wrap: pretty; }
   font-size: 14px;
   text-decoration: none;
 }
-.boton { gap: 8px; }
+.boton { gap: 8px; transition: background-color 60ms, border-color 60ms, color 60ms, transform 60ms var(--curva); }
 /* Botón solo con icono: cuadrado, el nombre va en aria-label */
 .boton--icono { padding: 0; width: 44px; justify-content: center; }
-.boton:hover { border-color: var(--acento); color: var(--tinta); }
+.boton:hover { border-color: var(--acento); color: var(--tinta); transition-duration: 80ms; }
+.boton--icono:hover { background: var(--acento-suave); }
+.boton:active { transform: translateY(1px); }
 .boton--lleno { background: var(--acento); border-color: var(--acento); color: #fff; }
 .boton--lleno:hover { background: var(--acento-oscuro); border-color: var(--acento-oscuro); color: #fff; }
 
@@ -162,14 +179,27 @@ p { margin: 0; text-wrap: pretty; }
 @media (min-width: 720px) { .rejilla--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 720px) { .rejilla--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 720px) { .rejilla--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Exploraciones: seis columnas desde 1100 px. Compacta = 2, grande = 3, ancha = 6.
+   El tamaño de cada tarjeta lo decide Portada.astro según cuántas hay. */
+@media (min-width: 1100px) {
+  .rejilla--exploraciones { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .rejilla--exploraciones > * { grid-column: span 2; }
+  .rejilla--exploraciones > .tarjeta--grande { grid-column: span 3; }
+  .rejilla--exploraciones > .tarjeta--ancha { grid-column: span 6; }
+}
 
 .tarjeta {
+  position: relative;
   display: flex;
   flex-direction: column;
   border-radius: 12px;
   border: 1px solid var(--borde);
   background: var(--papel);
   overflow: hidden;
+  transition: border-color 120ms, box-shadow 120ms, transform 120ms var(--curva);
+}
+@media (hover: hover) {
+  .tarjeta:hover { border-color: var(--acento-borde); box-shadow: var(--sombra); transform: translateY(-2px); transition-duration: 160ms; }
 }
 
 .captura {
@@ -200,6 +230,16 @@ p { margin: 0; text-wrap: pretty; }
 .cifra { display: flex; flex-direction: column; gap: 2px; }
 .cifra__valor { font-family: var(--titulos); font-weight: 700; font-size: 30px; color: var(--acento); line-height: 1.1; }
 .cifra__etiqueta { font-size: 12px; color: var(--tinta-3); }
+
+/* Tres líneas por pieza (para qué sirve, cómo se comprobó, qué hizo Miguel): rótulo pequeño y frase */
+.lineas { margin: 0; padding-top: 12px; border-top: 1px solid var(--borde); display: grid; gap: 8px; }
+.lineas > div { display: grid; gap: 1px; }
+.lineas dt { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-3); }
+.lineas dd { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--tinta-2); text-wrap: pretty; }
+/* Con sitio a lo ancho: rótulo a la izquierda y frase a la derecha */
+@media (min-width: 1100px) {
+  .lineas--dos > div { grid-template-columns: 150px minmax(0, 1fr); column-gap: 14px; align-items: baseline; }
+}
 
 .aviso {
   display: flex;
@@ -234,4 +274,11 @@ p { margin: 0; text-wrap: pretty; }
 .oculto-accesible {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Con «reducir movimiento»: el color cambia, nada se mueve */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .boton, .tarjeta { transition: none; }
+  .boton:active, .tarjeta:hover { transform: none; }
 }

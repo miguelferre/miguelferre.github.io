@@ -3,18 +3,22 @@
 import type { CollectionEntry } from 'astro:content';
 import Etiqueta from './Etiqueta.astro';
 import Icono from './Icono.astro';
-import { t, cifra, type Lang } from '../i18n/ui';
+import { t, cifra, lineasDe, resumenLineas, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
   proyecto: CollectionEntry<'proyectos'>;
+  // Tamaño en la rejilla de exploraciones (desde 1100 px): lo decide Portada.astro
+  tamano?: 'compacta' | 'grande' | 'ancha';
 }
-const { lang, proyecto } = Astro.props;
+const { lang, proyecto, tamano = 'compacta' } = Astro.props;
 const d = proyecto.data;
 const s = t(lang).exploracion;
+// Las tres líneas, si el YAML las trae. Visibles en la tarjeta grande y en la ancha; plegadas en la compacta.
+const lineas = lineasDe(d, lang);
 ---
 
-<article class="tarjeta">
+<article class:list={['tarjeta', `tarjeta--${tamano}`]}>
   {d.figura ? (
     <div class="tarjeta__figura" aria-hidden="true">
       <iframe src={`/figuras/${d.figura}.html?lang=${lang}&compacto`} title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
@@ -32,6 +36,18 @@ const s = t(lang).exploracion;
       <p class="tarjeta__cifra"><span class="tarjeta__cifra-valor">{cifra(d.metricas[0].valor, lang)}</span> {d.metricas[0].etiqueta[lang]}</p>
     )}
     <p class="tarjeta__resumen">{d.resumen[lang]}</p>
+    {lineas.length > 0 && (tamano === 'compacta' ? (
+      <details class="tarjeta__mas">
+        <summary>{resumenLineas(lineas.map((l) => l.rotulo), lang)}</summary>
+        <dl class="lineas">
+          {lineas.map((l) => <div><dt>{l.rotulo}</dt><dd>{l.texto}</dd></div>)}
+        </dl>
+      </details>
+    ) : (
+      <dl class="lineas lineas--dos">
+        {lineas.map((l) => <div><dt>{l.rotulo}</dt><dd>{l.texto}</dd></div>)}
+      </dl>
+    ))}
     {(d.url_live || d.url_repo) && (
       <div class="botones tarjeta__botones">
         {d.url_live && <a class="boton boton--lleno" href={d.url_live} target="_blank" rel="noopener" aria-label={`${s.abrir} ${d.nombre}`}>{s.abrir}</a>}
@@ -58,6 +74,11 @@ const s = t(lang).exploracion;
     background: #e8e4da;
   }
   .tarjeta { display: flex; flex-direction: column; }
+  /* Toda la tarjeta abre el proyecto: el botón principal la cubre entera. El icono de GitHub queda por encima.
+     Sin botón «Abrir» (Praia), la tarjeta abre el repo. */
+  .tarjeta .boton--lleno::after,
+  .tarjeta .boton--icono:only-child::after { content: ''; position: absolute; inset: 0; }
+  .tarjeta .boton--icono:not(:only-child) { position: relative; z-index: 1; }
   .tarjeta__cuerpo { display: flex; flex-direction: column; gap: 10px; padding: 18px 22px 22px; flex: 1; }
   .tarjeta__fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .tarjeta__nombre { font-size: 12px; font-weight: 600; color: var(--tinta-3); }
@@ -67,4 +88,27 @@ const s = t(lang).exploracion;
   /* Los botones van al pie aunque el texto de la tarjeta sea más corto que el de su vecina */
   .tarjeta__botones { margin-top: auto; padding-top: 6px; }
   .tarjeta__resumen { font-size: 14px; line-height: 1.55; color: var(--tinta-2); }
+
+  /* Líneas plegadas de la tarjeta compacta: el rótulo queda por encima del enlace que cubre la tarjeta */
+  .tarjeta__mas { position: relative; z-index: 1; padding-top: 10px; border-top: 1px solid var(--borde); font-size: 13px; }
+  .tarjeta__mas summary { cursor: pointer; font-weight: 600; color: var(--tinta); list-style: none; display: flex; align-items: baseline; gap: 6px; }
+  .tarjeta__mas summary::-webkit-details-marker { display: none; }
+  .tarjeta__mas summary::before { content: '+'; flex: none; width: 10px; font: 300 15px/1 'Geist Mono', ui-monospace, monospace; color: var(--acento); }
+  .tarjeta__mas[open] summary::before { content: '−'; }
+  .tarjeta__mas .lineas { border-top: 0; padding-top: 8px; }
+
+  /* Tamaños en la rejilla de seis columnas (global.css, .rejilla--exploraciones) */
+  @media (min-width: 1100px) {
+    .tarjeta--compacta .tarjeta__titulo { font-size: 18px; }
+    .tarjeta--compacta .tarjeta__cuerpo { padding: 16px 18px 18px; }
+    .tarjeta--grande .tarjeta__titulo { font-size: 22px; }
+    /* Ancha: figura a la izquierda y texto a la derecha, a todo el ancho */
+    .tarjeta--ancha { flex-direction: row; }
+    .tarjeta--ancha .tarjeta__figura,
+    .tarjeta--ancha .tarjeta__captura { flex: 0 0 46%; width: 46%; height: auto; border-bottom: 0; border-right: 1px solid var(--borde); }
+    .tarjeta--ancha .tarjeta__titulo { font-size: 26px; }
+    .tarjeta--ancha .tarjeta__cuerpo { padding: 28px 32px; justify-content: center; gap: 14px; }
+    .tarjeta--ancha .tarjeta__resumen { font-size: 15px; max-width: 56ch; }
+    .tarjeta--ancha .tarjeta__botones { margin-top: 6px; }
+  }
 </style>

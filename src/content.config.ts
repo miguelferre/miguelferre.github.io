@@ -32,6 +32,11 @@ const proyectos = defineCollection({
     como: lista.optional(),
     aprendi: texto.optional(),
     nota_codigo: texto.optional(),
+    // Tres líneas por pieza, bajo el resumen: para qué sirve, cómo se comprobó y qué hizo Miguel.
+    // Sin el campo, la tarjeta no pinta esa línea.
+    decision: texto.optional(),
+    comprobacion: texto.optional(),
+    papel: texto.optional(),
     metricas: z.array(metrica).optional(),
     marcos: z.array(z.string()).optional(),
   }),

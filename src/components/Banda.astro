@@ -1,0 +1,190 @@
+---
+// Fondo de color con palabras clave. Dos usos:
+// - portada: lateral, detrás del texto; por debajo de 1100 px baja a una tira al pie de la sección.
+// - cierre: tira al final de la página, sin texto ni enlaces.
+interface Props { claves: readonly string[]; modo: 'portada' | 'cierre' }
+const { claves, modo } = Astro.props;
+---
+
+<div class:list={['banda', `banda--${modo}`]} aria-hidden="true">
+  <div class="mancha"><span class="m1"></span><span class="m2"></span><span class="m3"></span><span class="m4"></span><span class="m5"></span><span class="m6"></span></div>
+  <div class="velo"></div>
+  <div class="lluvia" data-claves={JSON.stringify(claves)}></div>
+</div>
+
+<script>
+  // Rejilla monoespaciada que recorre las palabras clave y enciende fragmentos por tramos
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('.banda .lluvia').forEach((lluvia) => {
+    const claves: string[] = JSON.parse(lluvia.dataset.claves ?? '[]');
+    const flujo = claves.slice().sort(() => Math.random() - 0.5).join('  ') + '  ';
+    // Solo en la portada: la zona atenuada llega hasta donde acaba la línea más larga del subtítulo
+    const subtitulo = lluvia.closest('.portada')?.querySelector<HTMLElement>('.subtitulo');
+    let celdas: HTMLElement[] = [];
+
+    const pinta = (c: HTMLElement, on: boolean) => {
+      const ch = c.dataset.ch ?? ' ';
+      c.textContent = on ? ch : ' ';
+      c.style.setProperty('--o', on && ch !== ' ' ? (0.45 + Math.random() * 0.45).toFixed(2) : '0');
+    };
+
+    const construye = () => {
+      if (subtitulo) {
+        const caja = lluvia.getBoundingClientRect();
+        const rango = document.createRange();
+        rango.selectNodeContents(subtitulo);
+        const borde = rango.getBoundingClientRect().right;
+        lluvia.style.setProperty('--hueco', Math.min(100, ((borde - caja.left) / caja.width) * 100 + 2).toFixed(1) + '%');
+      }
+
+      const fs = parseFloat(getComputedStyle(lluvia).fontSize);
+      const paso = fs * 1.05, alto = fs * 1.5;
+      const cols = Math.ceil(lluvia.clientWidth / paso), filas = Math.ceil(lluvia.clientHeight / alto);
+      lluvia.innerHTML = '';
+      celdas = [];
+      let k = (Math.random() * flujo.length) | 0;
+      for (let r = 0; r < filas; r++) {
+        const fila = document.createElement('span');
+        fila.className = 'fila';
+        fila.style.height = alto + 'px';
+        let on = Math.random() < 0.3;
+        for (let c = 0; c < cols; c++) {
+          const i = document.createElement('i');
+          i.style.width = paso + 'px';
+          i.dataset.ch = flujo[k++ % flujo.length];
+          if (Math.random() < (on ? 0.25 : 0.12)) on = !on;
+          pinta(i, on);
+          fila.appendChild(i);
+          celdas.push(i);
+        }
+        lluvia.appendChild(fila);
+      }
+    };
+
+    // Se reconstruye cuando cambia el tamaño (también cubre cargas en una pestaña aún sin medir)
+    let rt: number | undefined;
+    let ancho = -1;
+    new ResizeObserver(([e]) => {
+      const w = Math.round(e.contentRect.width);
+      if (w === ancho) return;
+      ancho = w;
+      clearTimeout(rt);
+      rt = window.setTimeout(construye, celdas.length ? 150 : 0);
+    }).observe(lluvia);
+
+    // Parpadeo: cada tick enciende o apaga un tramo corto de una fila
+    if (!quieto) {
+      setInterval(() => {
+        if (!celdas.length) return;
+        for (let n = 0; n < 3; n++) {
+          const start = (Math.random() * celdas.length) | 0;
+          const len = 2 + ((Math.random() * 5) | 0);
+          const on = Math.random() < 0.45;
+          for (let j = 0; j < len && start + j < celdas.length; j++) pinta(celdas[start + j], on);
+        }
+      }, 160);
+    }
+  });
+</script>
+
+<style>
+  .banda {
+    --lavanda: #b7a6e0;
+    --periwinkle: #aab6e8;
+    --menta: #9fd6c6;
+    --oro: #efc24e;
+    /* Color sobre el que se funde la banda, opaco y transparente */
+    --base: var(--fondo);
+    --base-0: rgba(246, 244, 239, 0);
+    pointer-events: none;
+  }
+
+  .mancha { position: absolute; inset: -30% -10%; filter: blur(clamp(40px, 6vw, 90px)); }
+  .mancha span { position: absolute; border-radius: 50%; animation: deriva var(--t) ease-in-out infinite alternate; }
+  .m1 { left: 30%; top: 12%; width: 60%; height: 80%; background: var(--periwinkle); --t: 22s; }
+  .m2 { left: 52%; top: 2%;  width: 40%; height: 64%; background: var(--lavanda); --t: 18s; border-radius: 40% 60% 55% 45%; }
+  .m3 { left: 70%; top: 30%; width: 28%; height: 56%; background: var(--acento); --t: 20s; opacity: 0.75; }
+  .m4 { left: 44%; top: 46%; width: 30%; height: 48%; background: var(--menta); --t: 16s; }
+  .m5 { left: 82%; top: 8%;  width: 18%; height: 30%; background: var(--oro); --t: 24s; opacity: 0.8; }
+  .m6 { left: 8%;  top: 20%; width: 36%; height: 70%; background: var(--base); --t: 26s; }
+  @keyframes deriva {
+    0%   { transform: translate(0, 0) scale(1) rotate(0); }
+    50%  { transform: translate(3%, -3%) scale(1.07) rotate(7deg); }
+    100% { transform: translate(-3%, 3%) scale(0.95) rotate(-5deg); }
+  }
+
+  .velo {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--fondo) 0, rgba(246, 244, 239, 0.92) 38%, rgba(246, 244, 239, 0) 62%);
+  }
+
+  .lluvia {
+    --hueco: 56%;
+    position: absolute; inset: 0;
+    font: 300 clamp(14px, 1.3vw, 19px) / 1 'Geist Mono', ui-monospace, monospace;
+    color: #fff;
+    white-space: pre;
+    /* Se desvanece arriba y abajo, y casi desaparece en la columna del texto */
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent),
+      linear-gradient(to right, rgba(0, 0, 0, 0.18) 0, rgba(0, 0, 0, 0.18) var(--hueco), #000 calc(var(--hueco) + 14%));
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent),
+      linear-gradient(to right, rgba(0, 0, 0, 0.18) 0, rgba(0, 0, 0, 0.18) var(--hueco), #000 calc(var(--hueco) + 14%));
+    mask-composite: intersect;
+  }
+  /* Los nodos se crean en el script: fuera del ámbito de Astro, de ahí :global */
+  .lluvia :global(.fila) { display: flex; }
+  .lluvia :global(i) { font-style: normal; flex: none; text-align: center; opacity: var(--o, 0.6); transition: opacity 1.4s ease; }
+
+  /* Portada: ocupa toda la sección, detrás del texto */
+  .banda--portada { position: absolute; inset: 0; z-index: 0; }
+
+  /* Tira horizontal: el color y las palabras a lo ancho, fundidos por arriba.
+     En el cierre, siempre. En la portada, por debajo de 1100 px (el mismo bloque, más abajo). */
+  .banda--cierre {
+    --base: var(--papel);
+    --base-0: rgba(255, 255, 255, 0);
+    position: relative; height: clamp(140px, 16vw, 200px); overflow: hidden; isolation: isolate;
+    background: var(--papel);
+  }
+  .banda--cierre .mancha { inset: 30% -8% -50%; }
+  .banda--cierre .m1 { left: 0; top: 0; width: 46%; height: 100%; }
+  .banda--cierre .m2 { left: 28%; top: -10%; width: 40%; height: 110%; }
+  .banda--cierre .m3 { left: 58%; top: 10%; width: 30%; height: 100%; opacity: 0.7; }
+  .banda--cierre .m4 { left: 12%; top: 30%; width: 26%; height: 80%; }
+  .banda--cierre .m5 { left: 84%; top: 0; width: 20%; height: 80%; opacity: 0.8; }
+  .banda--cierre .m6 { display: none; }
+  .banda--cierre .velo { background: linear-gradient(to bottom, var(--base) 0, var(--base-0) 62%); }
+  .banda--cierre .lluvia {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 72%);
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(to bottom, transparent 30%, #000 72%);
+    mask-composite: add;
+  }
+
+  @media (max-width: 1100px) {
+    .banda--portada { top: auto; height: 200px; overflow: hidden; }
+    .banda--portada .mancha { inset: 30% -8% -50%; }
+    .banda--portada .m1 { left: 0; top: 0; width: 46%; height: 100%; }
+    .banda--portada .m2 { left: 28%; top: -10%; width: 40%; height: 110%; }
+    .banda--portada .m3 { left: 58%; top: 10%; width: 30%; height: 100%; opacity: 0.7; }
+    .banda--portada .m4 { left: 12%; top: 30%; width: 26%; height: 80%; }
+    .banda--portada .m5 { left: 84%; top: 0; width: 20%; height: 80%; opacity: 0.8; }
+    .banda--portada .m6 { display: none; }
+    .banda--portada .velo { background: linear-gradient(to bottom, var(--base) 0, var(--base-0) 62%); }
+    .banda--portada .lluvia {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 72%);
+      -webkit-mask-composite: source-over;
+      mask-image: linear-gradient(to bottom, transparent 30%, #000 72%);
+      mask-composite: add;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mancha span { animation: none; }
+    .lluvia :global(i) { transition: none; }
+  }
+</style>
