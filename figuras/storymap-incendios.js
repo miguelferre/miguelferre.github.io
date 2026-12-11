@@ -21,7 +21,6 @@ FIGS.push({
 [data-fig="storymap-incendios"] .sm-fan{fill:var(--accent);opacity:.16}
 [data-fig="storymap-incendios"] .sm-ln{fill:none;stroke:var(--accent-hi);stroke-width:2.2;vector-effect:non-scaling-stroke}
 [data-fig="storymap-incendios"] .sm-strip{fill:var(--accent);opacity:.3}
-[data-fig="storymap-incendios"] .sm-lg{font-size:10px}
 [data-fig="storymap-incendios"] .sm-f1{fill:var(--accent-hi)}
 [data-fig="storymap-incendios"] .sm-f2{fill:var(--accent)}
 [data-fig="storymap-incendios"] .sm-sm{fill:none;stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
@@ -29,11 +28,11 @@ FIGS.push({
 [data-fig="storymap-incendios"] .sm-pip.on{fill:var(--accent);stroke:var(--accent-hi)}
 [data-fig="storymap-incendios"] #storymap-incendios-sat{cursor:pointer}`,
   mount(stage, api) {
+    api = KIT.api(api, stage);
     const id = 'storymap-incendios';
     const N = 6, S = 30, M = 8, W = N * S + 2 * M, Z = 66, GZ = 12, SWEEP = 2400, FIRE = 3200;
-    const K = api.iso.frame([[0, 0, 0], [W, 0, 0], [0, W, 0], [W, W, 0], [W / 2, 0, Z + 18]]);
-    const { P, D, TOP, FRONT, box } = K;
-    const [OX, OY] = P(0, 0, 0);
+    const K = api.iso.frame([...KIT.placaExt(0, 0, 0, W, W), [W / 2, 0, Z + 18]]);
+    const { P, D, TOP, FRONT } = K, box = KIT.cubo(K, { perfil: true });
     const CHSEV = [0, 1, 2, 3, 2, 1, 3, 2, 3, 3];
 
     // parcelas quemadas: un frente que crece desde una parcela, 3 por capítulo
@@ -60,23 +59,36 @@ FIGS.push({
     });
 
     // terreno
-    let svg = box(0, 0, 0, W, W, 6, 10);
+    const alto = (i, j) => Math.max(2, Math.round(5 + 3 * Math.sin(i * 0.8 + 0.5) + 3 * Math.cos(j * 0.6 + i * 0.3)));
+    let svg = KIT.placa(K, box, 0, 0, 0, W, W, 6, 10);
     for (let s = 0; s <= 2 * N - 2; s++) {
       for (let i = 0; i < N; i++) {
         const j = s - i;
         if (j < 0 || j >= N) continue;
         const x0 = M + i * S, y0 = M + j * S;
-        const h = Math.max(2, Math.round(5 + 3 * Math.sin(i * 0.8 + 0.5) + 3 * Math.cos(j * 0.6 + i * 0.3)));
+        const h = alto(i, j);
         const zt = 6 + h;
         svg += box(x0, y0, 6, S, S, h, 1);
         svg += `<g transform="${TOP(x0, y0, zt)}"><rect class="sm-b" id="${id}-b${key(i, j)}" x="0" y="0" width="${S}" height="${S}"/></g>`;
-        const trees = [];
-        for (let t = 0; t < 5; t++) trees.push([x0 + 5 + rnd() * (S - 10), y0 + 5 + rnd() * (S - 10)]);
-        trees.sort((a, b) => a[0] + a[1] - b[0] - b[1]);
-        trees.forEach(([x, y]) => {
-          const [px, py] = P(x, y, zt);
-          svg += `<path class="sm-t" d="M${px - 3.2} ${py}L${px + 3.2} ${py}L${px} ${py - 8.5}Z"/>`;
-        });
+        // de dos a cuatro abetos pequeños, enteros dentro de la parcela (pie a 4 o más de cada borde) y sin montarse
+        const FL = [[0.3, 0.35], [0.7, 0.45], [0.45, 0.78]];
+        const quemada = !!burn[key(i, j)];
+        const rombo = (() => {
+          const q = [P(x0, y0, zt), P(x0 + S, y0, zt), P(x0 + S, y0 + S, zt), P(x0, y0 + S, zt)];
+          const c = [0, 1].map(k => q.reduce((a, p) => a + p[k], 0) / 4);
+          return q.map(p => [c[0] + (p[0] - c[0]) * .97, c[1] + (p[1] - c[1]) * .97]);
+        })();
+        const dentro = (px, py) => rombo.every((a, n) => { const b = rombo[(n + 1) % 4]; return (b[0] - a[0]) * (py - a[1]) - (b[1] - a[1]) * (px - a[0]) >= 0; }) || rombo.every((a, n) => { const b = rombo[(n + 1) % 4]; return (b[0] - a[0]) * (py - a[1]) - (b[1] - a[1]) * (px - a[0]) <= 0; });
+        const TS = .55, trees = [], want = 2 + Math.floor(rnd() * 3);
+        for (let t = 0; t < 600 && trees.length < want; t++) {
+          const x = x0 + 4 + rnd() * (S - 8), y = y0 + 4 + rnd() * (S - 8), [px, py] = P(x, y, zt);
+          if (quemada && FL.some(([fx, fy]) => Math.hypot(x - (x0 + fx * S), y - (y0 + fy * S)) < 6)) continue;
+          if (![[0, 0], [-3.4, -1.5], [3.4, -1.5], [0, -19 * TS]].every(([a, b]) => dentro(px + a, py + b))) continue;
+          if (trees.some(q => Math.abs(q[2] - px) < 8.5 && Math.abs(q[3] - py) < 13)) continue;
+          trees.push([x, y, px, py]);
+        }
+        trees.sort((a, b) => a[3] - b[3]);
+        trees.forEach(q => { svg += KIT.arbol(q[2], q[3], TS, quemada ? ' style="fill:var(--deck)"' : ''); });
         if (burn[key(i, j)]) {
           svg += `<g id="${id}-f${key(i, j)}" style="display:none">`;
           [[0.3, 0.35, 1.3], [0.7, 0.45, 1.05], [0.45, 0.78, 1.4]].forEach(([fx, fy, sc], n) => {
@@ -99,29 +111,20 @@ FIGS.push({
     let sat = box(cx - 54, -4, Z + 5, 40, 8, 3, 0);
     sat += `<g transform="${TOP(cx - 54, -4, Z + 8)}">${api.iso.slits(5, 37, 6, 0, 8)}</g>`;
     sat += `<g class="press">${box(cx - 12, -12, Z, 24, 24, 16, 2)}</g>`;
-    sat += `<g transform="${FRONT(cx - 12, 12, Z + 16)}"><rect class="face led hot" filter="url(#soft)" x="4" y="4" width="16" height="7"/></g>`;
+    sat += `<g transform="${FRONT(cx - 12, 12, Z + 16)}"><rect class="face glass k-pantalla hot" x="3" y="3" width="18" height="10" rx="1.5"/><path d="M6 6.5H18M6 9.5H14" style="fill:none;stroke:var(--k-luz);stroke-width:1.2;stroke-linecap:round"/></g>`;
     sat += box(cx + 14, -4, Z + 5, 40, 8, 3, 0);
     sat += `<g transform="${TOP(cx + 14, -4, Z + 8)}">${api.iso.slits(5, 37, 6, 0, 8)}</g>`;
     svg += `<g id="${id}-pos"><g id="${id}-sat">${sat}</g></g>`;
 
-    // leyenda mínima y progreso de capítulos
-    const lx = OX - 180, ly = OY + 152;
-    [1, 2, 3].forEach((v, n) => {
-      const yy = ly + n * 12;
-      svg += `<rect class="face" x="${lx}" y="${yy}" width="10" height="9"/><rect class="sm-b s${v}" x="${lx}" y="${yy}" width="10" height="9" style="transition:none"/>`;
-      svg += `<text class="label sm-lg" x="${lx + 16}" y="${yy + 8}">${SMI.sev[v]}</text>`;
-    });
-    for (let n = 0; n < 9; n++) svg += `<rect class="sm-pip" id="${id}-p${n}" x="${OX + 62 + n * 12}" y="${OY + 186}" width="8" height="8"/>`;
-
-    stage.setAttribute('viewBox', `${OX - 200} ${OY - 48} 400 300`);
+    // leyenda y progreso de capítulos: van en pantalla, a tamaño fijo; los pinta KIT.vista en esta capa
+    svg += `<g id="${id}-ov" pointer-events="none"></g>`;
     stage.innerHTML = svg;
     const $ = s => stage.querySelector('#' + id + '-' + s);
     const cellEl = {};
     order.forEach(c => { const k = key(c.i, c.j); cellEl[k] = $('b' + k); c.fEl = $('f' + k); c.seen = false; c.fire = null; c.sc = false; });
-    const pips = [...Array(9).keys()].map(n => $('p' + n));
-    const fan = $('fan'), strip = $('strip'), ln = $('ln'), pos = $('pos'), satEl = $('sat');
+    const fan = $('fan'), strip = $('strip'), ln = $('ln'), pos = $('pos'), satEl = $('sat'), ov = $('ov');
 
-    const st = { ch: 1, t0: -1e9, auto: false };
+    const st = { ch: 9, t0: -1e9, auto: false };
     const pt = (x, y, z) => P(x, y, z).map(v => v.toFixed(1)).join(' ');
     const ease = q => q * q * (3 - 2 * q);
 
@@ -131,7 +134,7 @@ FIGS.push({
       if (p < 1) { by = p * W; on = true; }
       else { const q = Math.min(1, (p - 1) * SWEEP / 700); by = W * (1 - ease(q)); }
       by = Math.max(0, Math.min(W, by));
-      const bob = 2 * Math.sin(ts / 520);
+      const bob = api.quieta ? 0 : 2 * Math.sin(ts / 520);
       const d = D(0, by, bob);
       pos.setAttribute('transform', `translate(${d[0].toFixed(1)} ${d[1].toFixed(1)})`);
       fan.style.display = strip.style.display = ln.style.display = on ? '' : 'none';
@@ -169,13 +172,15 @@ FIGS.push({
     }
     function clearAll() { order.forEach(c => { c.seen = false; c.fire = null; c.sc = false; c.fEl.style.display = 'none'; cellEl[key(c.i, c.j)].setAttribute('class', 'sm-b'); }); }
     function readout() { api.readout(`${SMI.chap} ${st.ch}/9 · ${SMI.sevWord} ${SMI.sev[CHSEV[st.ch]]}`); }
+    const pintaPips = () => { for (let n = 0; n < 9; n++) { const e = $('p' + n); if (e) e.setAttribute('class', 'sm-pip' + (n < st.ch ? ' on' : '')); } };
     function go(n, sweep) {
       st.ch = n;
-      st.t0 = sweep ? performance.now() : -1e9;
-      pips.forEach((e, n) => e.setAttribute('class', 'sm-pip' + (n < n0() ? ' on' : '')));
+      // con «reducir movimiento» no hay barrido: el capítulo aparece de golpe
+      st.t0 = sweep && !api.quieta ? api.now() : -1e9;
+      pintaPips();
       readout();
+      if (api.quieta) update(api.now());
     }
-    const n0 = () => st.ch;
     const next = () => { if (st.ch < 9) go(st.ch + 1, true); };
     const autoNext = () => { if (st.ch >= 9) { clearAll(); go(1, true); } else go(st.ch + 1, true); };
     const prev = () => { if (st.ch > 1) go(st.ch - 1, false); };
@@ -184,9 +189,53 @@ FIGS.push({
 
     satEl.addEventListener('click', e => { e.stopPropagation(); stop(); next(); });
     stage.addEventListener('pointerdown', stop);
-    go(1, false);
-    update(performance.now());
-    api.loop(update);
+
+    // Encuadre. La caja incluye el recorrido entero del satélite (aparcado arriba, con su balanceo y sus paneles) y el humo
+    // de las parcelas del fondo, para que nada salga del marco.
+    const CAJA = KIT.caja(P, [[0, 0, 0], [W, 0, 0], [0, W, 0], [W, W, 0], [cx - 54, -4, Z + 10], [cx - 12, -12, Z + 18], [cx + 54, -4, Z + 10]], 3);
+    order.forEach(c => { CAJA[1] = Math.min(CAJA[1], P(M + c.i * S + .3 * S, M + c.j * S + .35 * S, 6 + alto(c.i, c.j))[1] - 60); });
+    // medidas en px: leyenda de tres filas (abajo a la izquierda) y nueve cuadros de capítulo (abajo a la derecha)
+    const mide = f => {
+      const fila = Math.round(f.t2 * 1.4), cuad = Math.round(f.t2 * .9), pip = Math.round(f.t2 * .72), sep = Math.round(pip / 2);
+      return { fila, cuad, pip, sep, lw: cuad + 6 + Math.max(...[1, 2, 3].map(v => KIT.ancho(SMI.sev[v], f.t2, 500))), lh: 2 * fila + cuad + 2, pw: 9 * pip + 8 * sep, ph: pip };     // + 2: la letra baja 2 px más que la última muestra
+    };
+    // hueco de abajo: el justo para que ni la leyenda ni los cuadros pisen la placa. Las dos esquinas de abajo quedan libres
+    // bajo los bordes del rombo; si el rombo llega hasta ellas, se encoge lo necesario.
+    const MG = 12, AIRE = 6, PA = P(0, W, 0), PB = P(W, W, 0), PC = P(W, 0, 0);
+    const hueco = pre => {
+      const m = mide(pre), t = 8, bw = CAJA[2] - CAJA[0], bh = CAJA[3] - CAJA[1];
+      const yEn = (p, q, x) => p[1] + (x - p[0]) / (q[0] - p[0]) * (q[1] - p[1]);      // altura del borde p-q en esa x
+      for (let b = MG; b < pre.H / 2; b += 2) {
+        const s = Math.min((pre.W - 20) / bw, (pre.H - t - b) / bh);
+        const ox = 10 + (pre.W - 20 - bw * s) / 2, oy = t + (pre.H - t - b - bh * s) / 2;
+        const px = q => [ox + (q[0] - CAJA[0]) * s, oy + (q[1] - CAJA[1]) * s];
+        const A = px(PA), B = px(PB), C = px(PC), xl = MG + m.lw, xr = pre.W - MG - m.pw;
+        const okL = xl <= A[0] || yEn(A, B, Math.min(xl, B[0])) + AIRE <= pre.H - MG - m.lh;
+        const okR = xr >= C[0] || yEn(C, B, Math.max(xr, B[0])) + AIRE <= pre.H - MG - m.ph;
+        if (okL && okR) return { t, b };
+      }
+      return { t, b: pre.H / 2 };
+    };
+    const r2 = v => +v.toFixed(2);
+    // arranque encendido y quieto: el último capítulo entero, con el satélite aparcado
+    KIT.vista(stage, {
+      caja: CAJA, hueco,
+      pinta(f) {
+        const m = mide(f), y0 = f.H - MG - m.lh, x0 = f.W - MG - m.pw, c = r2(f.u(m.cuad)), p = r2(f.u(m.pip));
+        let s = '';
+        [1, 2, 3].forEach((v, n) => {
+          const y = y0 + n * m.fila, at = `x="${r2(f.X(MG))}" y="${r2(f.Y(y))}" width="${c}" height="${c}"`;
+          s += `<rect class="face" ${at}/><rect class="sm-b s${v}" ${at} style="transition:none"/>`
+            + KIT.texto(f, f.X(MG + m.cuad + 6), f.Y(y + m.cuad / 2 + f.t2 * .36), SMI.sev[v], { px: f.t2, cls: 'k-t2' });
+        });
+        for (let n = 0; n < 9; n++) s += `<rect class="sm-pip" id="${id}-p${n}" x="${r2(f.X(x0 + n * (m.pip + m.sep)))}" y="${r2(f.Y(f.H - MG - m.ph))}" width="${p}" height="${p}"/>`;
+        ov.innerHTML = s;
+        pintaPips();
+      },
+    });
+    go(9, false);
+    update(api.now());
+    if (!api.quieta) api.loop(update);
 
     return {
       key(e) {
@@ -197,6 +246,7 @@ FIGS.push({
         return false;
       },
       demo() {
+        if (api.quieta) return;
         st.auto = true;
         reset();
         api.every(3600, () => { if (st.auto) autoNext(); });

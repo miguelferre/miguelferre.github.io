@@ -17,23 +17,23 @@ FIGS.push({
   css: `
     [data-fig="galiciaciv"] .gc-sea { fill: none; stroke: var(--detail); stroke-width: .8; vector-effect: non-scaling-stroke; }
     [data-fig="galiciaciv"] .gc-out { stroke: var(--detail); }
-    [data-fig="galiciaciv"] .gc-plate { fill: var(--panel); stroke: var(--line); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-    [data-fig="galiciaciv"] .gc-top { transition: fill .5s ease, fill-opacity .5s ease; }
-    [data-fig="galiciaciv"] .gc-dens .gc-top, [data-fig="galiciaciv"] .gc-fire .gc-top { fill: var(--accent); }
-    [data-fig="galiciaciv"] .gc-dens .gc-top { fill-opacity: calc(.05 + .95 * var(--d)); }
-    [data-fig="galiciaciv"] .gc-fire .gc-top { fill-opacity: calc(.05 + .95 * var(--f)); }
-    [data-fig="galiciaciv"] .gc-twr .face { transition: fill .4s ease, stroke .4s ease; }
-    [data-fig="galiciaciv"] .gc-city.on .gc-twr .face { fill: var(--accent); stroke: var(--accent-hi); }
+    /* la lente es una capa de acento sobre la tapa blanca (opaca): así lo coloreado destaca sobre los violetas del relieve */
+    [data-fig="galiciaciv"] .gc-lens { fill: var(--accent); fill-opacity: 0; stroke: none; transition: fill-opacity .5s ease; pointer-events: none; }
+    [data-fig="galiciaciv"] .gc-dens .gc-lens { fill-opacity: calc(.12 + .88 * var(--d)); }
+    [data-fig="galiciaciv"] .gc-fire .gc-lens { fill-opacity: calc(.12 + .88 * var(--f)); }
+    [data-fig="galiciaciv"] .gc-twr path, [data-fig="galiciaciv"] .gc-twr rect { transition: fill .4s ease; }
+    #stage .gc-city.on .gc-twr .k-f { fill: var(--accent); }
+    #stage .gc-city.on .gc-twr .k-s { fill: color-mix(in srgb, var(--accent) 68%, var(--ink-hi)); }
+    #stage .gc-city.on .gc-twr .face.top { fill: var(--accent-hi); }
     [data-fig="galiciaciv"] .gc-glow { fill: var(--accent); opacity: 0; transition: opacity .5s ease; }
     [data-fig="galiciaciv"] .gc-city.on .gc-glow { opacity: .4; }
-    [data-fig="galiciaciv"] .gc-tag { opacity: 0; transition: opacity .45s ease; font-size: 17px; font-weight: 600; fill: var(--ink-hi); stroke: var(--panel); stroke-width: 5px; paint-order: stroke; }
-    [data-fig="galiciaciv"] .gc-tag .gc-pop { fill: var(--accent); }
-    [data-fig="galiciaciv"] .gc-lead { fill: none; stroke: var(--accent); stroke-width: 1.1; opacity: 0; transition: opacity .45s ease; vector-effect: non-scaling-stroke; }
+    [data-fig="galiciaciv"] .gc-tag, [data-fig="galiciaciv"] .gc-lead { opacity: 0; transition: opacity .45s ease; }
     [data-fig="galiciaciv"] .gc-on .gc-tag, [data-fig="galiciaciv"] .gc-on .gc-lead { opacity: 1; }
-    [data-fig="galiciaciv"] .gc-chip { font-size: 20px; font-weight: 600; fill: var(--accent); opacity: 0; transition: opacity .4s; }
+    [data-fig="galiciaciv"] .gc-chip { opacity: 0; transition: opacity .4s; }
     [data-fig="galiciaciv"] .gc-chip.on { opacity: 1; }
   `,
   mount(stage, api) {
+    api = KIT.api(api, stage);
     const R = GC_DATA.R, U = 1.5, HR = R * U, S3 = Math.sqrt(3), RT = Math.SQRT1_2, f1 = v => v.toFixed(1);
     // mapa (x al este, y al sur) girado 45°: así el norte queda arriba en pantalla
     const B = (x, y) => [(x + y) * RT, (y - x) * RT];
@@ -44,6 +44,7 @@ FIGS.push({
     const key = (q, r) => q + ',' + r;
     const taken = new Set(hexes.map(h => key(h.q, h.r)));
     const gal = hexes.filter(h => !h.out);
+    const galSet = new Set(gal.map(h => key(h.q, h.r))), NB = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];
     // el tablero llega dos casillas más allá de Galicia; el mar son los huecos que quedan
     const gx = gal.map(h => h.c[0]), gy = gal.map(h => h.c[1]);
     const X0 = Math.min(...gx) - HR * 3, X1 = Math.max(...gx) + HR * 3, Y0 = Math.min(...gy) - HR * 3, Y1 = Math.max(...gy) + HR * 3;
@@ -57,33 +58,40 @@ FIGS.push({
 
     const zMax = Math.max(...gal.map(h => zOf(h.e)));
     const corners = [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]];
-    const K = api.iso.frame([...corners.map(p => [...B(...p), -8]), [...B((X0 + X1) / 2, Y0), zMax + 50]]);
-    const { P, box } = K;
+    const K = api.iso.frame([...KIT.placaExt(X0, Y0, -12, X1 - X0, Y1 - Y0).map(([x, y, z]) => [...B(x, y), z]), [...B((X0 + X1) / 2, Y0), zMax + 50]]);
+    const { P } = K, box = KIT.cubo(K, { perfil: true });
     const Q = (x, y, z) => P(...B(x, y), z);
     const poly = pts => 'M' + pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L') + 'Z';
-    const corner = (c, k, s = .97) => { const a = Math.PI / 180 * (60 * k - 30); return [c[0] + HR * s * Math.cos(a), c[1] + HR * s * Math.sin(a)]; };
+    const corner = (c, k, s = 1) => { const a = Math.PI / 180 * (60 * k - 30); return [c[0] + HR * s * Math.cos(a), c[1] + HR * s * Math.sin(a)]; };
     const hexAt = (c, z, s) => [0, 1, 2, 3, 4, 5].map(k => Q(...corner(c, k, s), z));
 
-    // placa: tapa de mar y la pared sur, la única que se ve con el norte arriba
-    let svg = `<path class="face" d="${poly([Q(X0, Y1, 0), Q(X1, Y1, 0), Q(X1, Y1, -12), Q(X0, Y1, -12)])}"/>`;
-    svg += `<path class="gc-plate" d="${poly(corners.map(p => Q(...p, 0)))}"/>`;
+    // bandeja: KIT.cubo sobre los ejes del mapa (girados 45° en el mundo). Con el norte arriba solo se ve la pared sur
+    const pl = (x, y, z, u, v) => K.plane([...B(x, y), z], u, v);
+    const KM = {
+      P: Q,
+      TOP: (x, y, z) => pl(x, y, z, [RT, -RT, 0], [RT, RT, 0]),
+      FRONT: (x, y, z) => pl(x, y, z, [RT, -RT, 0], [0, 0, -1]),
+      SIDE: (x, y, z) => pl(x, y, z, [-RT, -RT, 0], [0, 0, -1]),
+    };
+    let svg = KIT.placa(KM, KIT.cubo(KM, { perfil: true }), X0, Y0, -12, X1 - X0, Y1 - Y0, 12, 0);
     svg += sea.map(h => `<path class="gc-sea" d="${poly(hexAt(h.c, 0, .9))}"/>`).join('');
 
     // prismas de sur a norte al revés (de norte a sur): lo de delante se pinta al final
     const order = hexes.filter(h => inBoard(h.c)).sort((a, b) => a.c[1] - b.c[1] || a.c[0] - b.c[0]);
     const cityAt = new Map(GC_DATA.city.map((c, i) => [key(c[0], c[1]), i]));
     const towers = [];
-    let lit = '';
     for (const h of order) {
-      if (h.out) { svg += `<path class="face recess gc-out" d="${poly(hexAt(h.c, 1, .97))}"/>`; continue; }
+      if (h.out) { svg += `<path class="face recess gc-out" d="${poly(hexAt(h.c, 1, 1))}"/>`; continue; }
       const z = zOf(h.e);
-      // caras con normal hacia el sur (60° y 120°): las que mira el observador
-      for (const k of [0, 1, 2]) {
-        const a = corner(h.c, k), b = corner(h.c, k + 1);
-        svg += `<path class="${k === 1 ? 'face' : 'face recess'}" d="${poly([Q(...a, z), Q(...b, z), Q(...b, 0), Q(...a, 0)])}"/>`;
-      }
+      // prisma hexagonal con tonos por luz y arista tenue; el contorno con peso solo en el borde del conjunto (alguna casilla
+      // vecina fuera de Galicia). En el interior se quita el contorno de cada hexágono: en un campo tan denso ensucia.
+      const borde = NB.some(([a, b]) => !galSet.has(key(h.q + a, h.r + b)));
+      let pr = KIT.prisma(K, [0, 1, 2, 3, 4, 5].map(k => B(...corner(h.c, k, 1))), 0, z);
+      if (!borde) pr = pr.replace(/<path class="k-perfil"[^>]*\/>/, '');
+      svg += pr;
       const delay = ((h.c[0] - X0) / (X1 - X0) * 800) | 0;
-      svg += `<path class="face top gc-top" style="--d:${h.d.toFixed(2)};--f:${h.f.toFixed(2)};transition-delay:${delay}ms" d="${poly(hexAt(h.c, z))}"/>`;
+      const tapa = poly(hexAt(h.c, z, 1));
+      svg += `<path class="gc-lens" style="--d:${h.d.toFixed(2)};--f:${h.f.toFixed(2)};transition-delay:${delay}ms" d="${tapa}"/>`;
       const ci = cityAt.get(key(h.q, h.r));
       if (ci !== undefined) {
         const [bx, by] = B(...h.c), w = HR * .55, th = 8 + Math.sqrt(GC_DATA.city[ci][3]) * 1.5, g = P(bx, by, z + 1);
@@ -93,41 +101,57 @@ FIGS.push({
       }
     }
 
-    // encuadre 3:2 para la tarjeta
-    const pts = corners.map(p => Q(...p, 0)).concat([Q(X0, Y1, -12), Q(X1, Y1, -12)]);
-    const minX = Math.min(...pts.map(p => p[0])), maxX = Math.max(...pts.map(p => p[0]));
-    const minY = Math.min(...pts.map(p => p[1]), ...towers.map(t => t.top[1])) - 34, maxY = Math.max(...pts.map(p => p[1])) + 8;
-    let vW = (maxX - minX) * 1.3, vH = maxY - minY;
-    if (vW / vH < 1.5) vW = vH * 1.5; else vH = vW / 1.5;
-    const vL = (minX + maxX) / 2 - vW / 2, vT = (minY + maxY) / 2 - vH / 2;
+    // el chip de la lente y los rótulos de ciudad van en pantalla, a tamaño fijo: los pinta KIT.vista en esta capa
+    stage.innerHTML = `<g id="galiciaciv-root">${svg}</g><g id="galiciaciv-ov" pointer-events="none"></g>`;
 
-    // rótulos en dos columnas, a la altura de su torre, sin pisarse
-    const cols = [towers.filter(t => t.west), towers.filter(t => !t.west)];
-    cols.forEach((col, side) => {
-      col.sort((a, b) => a.top[1] - b.top[1]);
-      let last = -1e9;
-      for (const t of col) {
-        const [, , name, pop] = GC_DATA.city[t.ci];
-        const y = Math.max(t.top[1], last + 28); last = y;
-        const x = side === 0 ? vL + 14 : vL + vW - 14, anchor = side === 0 ? 'start' : 'end';
-        const txt = `${pop}${GC_T.k} ${GC_T.short[name] || name}`, w = txt.length * 9.3, end = side === 0 ? x + w + 6 : x - w - 6;
-        lit += `<g class="gc-lab" data-c="${t.ci}"><path class="gc-lead" d="M${f1(t.top[0])} ${f1(t.top[1])}L${f1(end)} ${f1(y)}"/>`
-          + `<text class="label gc-tag" x="${f1(x)}" y="${f1(y + 6)}" text-anchor="${anchor}"><tspan class="gc-pop">${pop}${GC_T.k}</tspan> ${api.iso.esc(GC_T.short[name] || name)}</text></g>`;
-      }
-    });
-    svg += lit;
-    svg += `<text id="galiciaciv-chip" class="label gc-chip" x="${f1(vL + vW / 2)}" y="${f1(vT + 26)}" text-anchor="middle"></text>`;
-    stage.setAttribute('viewBox', `${f1(vL)} ${f1(vT)} ${f1(vW)} ${f1(vH)}`);
-    stage.innerHTML = `<g id="galiciaciv-root">${svg}</g>`;
-
-    const root = stage.querySelector('#galiciaciv-root'), chip = stage.querySelector('#galiciaciv-chip');
-    const cityEls = GC_DATA.city.map((_, i) => [stage.querySelector('#galiciaciv-c' + i), stage.querySelector(`.gc-lab[data-c="${i}"]`)]);
-    const QUIET = /still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const root = stage.querySelector('#galiciaciv-root'), ov = stage.querySelector('#galiciaciv-ov');
+    const cityEls = GC_DATA.city.map((_, i) => stage.querySelector('#galiciaciv-c' + i));
     const DUR = [1100, 3600, 4800, 4800];
-    const st = { phase: 0 };
+    // arranque encendido y quieto: las siete ciudades y la lente de población
+    const st = { phase: 2 };
+    const on = new Set();
     let auto = false, timers = [];
-    const clear = () => { timers.forEach(clearTimeout); timers = []; };
-    const light = ([a, b], on) => { a.classList.toggle('on', on); if (b) b.classList.toggle('gc-on', on); };
+    const clear = () => { timers.forEach(api.cancel); timers = []; };
+    const lab = i => ov.querySelector(`.gc-lab[data-c="${i}"]`);
+    const light = (i, lit) => { if (lit) on.add(i); else on.delete(i); cityEls[i].classList.toggle('on', lit); const g = lab(i); if (g) g.classList.toggle('gc-on', lit); };
+
+    // rótulos en dos columnas, a la altura de su torre y sin pisarse. Tres intentos, y se usa el primero en que ningún
+    // rótulo llega a su propia torre: las siete ciudades con su población, las tres mayores con población, las tres mayores sin ella
+    const cols = [towers.filter(t => t.west), towers.filter(t => !t.west)];
+    cols.forEach(col => col.sort((a, b) => a.top[1] - b.top[1]));
+    const TRES = new Set([5, 0, 6]), M = 12;                       // Vigo, A Coruña y Ourense · margen al marco en px
+    const intento = (f, tres, conPob) => {
+      const out = []; let cabe = true;
+      cols.forEach((col, side) => {
+        let last = M + f.t1 * .8;                                   // el primero, por debajo del chip
+        for (const t of col) {
+          if (tres && !TRES.has(t.ci)) continue;
+          const [, , name, pop] = GC_DATA.city[t.ci], nom = GC_T.short[name] || name, num = conPob ? pop + GC_T.k : '';
+          const wNum = num ? KIT.ancho(num + ' ', f.t1) : 0, w = wNum + KIT.ancho(nom, f.t1), [tx, ty] = f.px(...t.top);
+          const y = Math.max(ty, last + f.t1 * 1.5); last = y;
+          const x = side === 0 ? M : f.W - M - w, fin = side === 0 ? x + w + 6 : x - 6;
+          if ((side === 0 ? fin > tx - 8 : fin < tx + 8) || y > f.H - M) cabe = false;
+          out.push({ t, x, y, fin, nom, num, wNum });
+        }
+      });
+      return { out, cabe };
+    };
+    function pinta(f) {
+      let r = intento(f, false, true);
+      if (!r.cabe) r = intento(f, true, true);
+      if (!r.cabe) r = intento(f, true, false);
+      ov.innerHTML = r.out.map(({ t, x, y, fin, nom, num, wNum }) => {
+        const by = f.Y(y + f.t1 * .35);
+        return `<g class="gc-lab" data-c="${t.ci}"><path class="k-guia gc-lead" d="M${f1(t.top[0])} ${f1(t.top[1])}L${f1(f.X(fin))} ${f1(f.Y(y))}"/>`
+          + (num ? KIT.texto(f, f.X(x), by, num, { cls: 'gc-tag k-acento', halo: true }) : '')
+          + KIT.texto(f, f.X(x + wNum), by, nom, { cls: 'gc-tag', halo: true }) + `</g>`;
+      }).join('')
+        + KIT.texto(f, f.X(f.W / 2), f.Y(M + f.t1), '', { id: 'galiciaciv-chip', cls: 'gc-chip k-acento', ancla: 'middle' });
+      // el estado del momento, sin relanzar la secuencia de encendido
+      on.forEach(i => { const g = lab(i); if (g) g.classList.add('gc-on'); });
+      chipea();
+    }
+    const chipea = () => { const c = ov.querySelector('#galiciaciv-chip'); if (c) { c.textContent = GC_T.lens[st.phase]; c.classList.toggle('on', st.phase > 0); } };
 
     function render() {
       const ph = st.phase;
@@ -135,13 +159,12 @@ FIGS.push({
       root.classList.toggle('gc-dens', ph === 2);
       root.classList.toggle('gc-fire', ph === 3);
       // las ciudades se encienden una a una al entrar en la fase 1 y se quedan encendidas
-      cityEls.forEach((els, i) => {
-        if (ph === 0) light(els, false);
-        else if (ph === 1 && !QUIET) timers.push(setTimeout(() => light(els, true), 200 + i * 280));
-        else light(els, true);
+      cityEls.forEach((_, i) => {
+        if (ph === 0) light(i, false);
+        else if (ph === 1 && !api.quieta) { light(i, false); timers.push(api.after(200 + i * 280, () => light(i, true))); }
+        else light(i, true);
       });
-      chip.textContent = GC_T.lens[ph];
-      chip.classList.toggle('on', ph > 0);
+      chipea();
       api.power(ph > 0);
       api.readout(GC_T.read[ph]);
     }
@@ -150,7 +173,14 @@ FIGS.push({
     const next = () => go(st.phase + 1);
     const tick = () => api.after(DUR[st.phase], () => { if (auto) { next(); tick(); } });
     stage.addEventListener('click', () => { auto = false; next(); });
-    go(/still/.test(location.search) ? 2 : 0);
+    // encuadre: el tablero llena la caja y deja arriba la línea del chip
+    const pts = corners.map(p => Q(...p, 0)).concat(KIT.placaExt(X0, Y0, -12, X1 - X0, Y1 - Y0).map(p => Q(...p)), towers.map(t => t.top));
+    KIT.vista(stage, {
+      caja: [Math.min(...pts.map(p => p[0])) - 2, Math.min(...pts.map(p => p[1])) - 2, Math.max(...pts.map(p => p[0])) + 2, Math.max(...pts.map(p => p[1])) + 2],
+      hueco: f => ({ t: M + f.t1 * 1.7, r: M, b: M, l: M }),
+      pinta,
+    });
+    render();
     return {
       key(e) {
         if (e.key === ' ' || e.key === 'Enter') { auto = false; next(); return true; }
@@ -158,7 +188,8 @@ FIGS.push({
         return false;
       },
       unmount() { clear(); },
-      demo() { if (QUIET) { go(2); return; } auto = true; go(1); tick(); },
+      // con «reducir movimiento» o ?still se queda como arranca: ciudades encendidas y lente de población
+      demo() { if (api.quieta) return; auto = true; go(1); tick(); },
     };
   },
 });
