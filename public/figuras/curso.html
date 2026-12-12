@@ -630,6 +630,7 @@ FIGS.push({
     : 'Campus universitario isométrico: facultad, torre del reloj, laboratorio de monitorización, biblioteca y aula magna alrededor de un patio de césped. Un estudiante recorre los caminos y visita cada edificio en el orden del curso; los visitados se encienden. La pantalla del laboratorio brilla cuando llega. Clic en un edificio salta a él, espacio avanza, r reinicia.',
   css: `
     [data-fig="curso"] .scr { fill: var(--k-luz); }
+    [data-fig="curso"] .curso-foco { fill: var(--accent); stroke: none; opacity: .6; }
   `,
   mount(stage, api) {
     api = KIT.api(api, stage);
@@ -732,17 +733,18 @@ FIGS.push({
     items.sort((a, b) => a.key - b.key);
     items.forEach((it, n) => { svg += `<g id="curso-it${n}">${it.s}</g>`; });
 
-    // peón (estudiante): se coloca entre los edificios según su profundidad, en cada fotograma
-    svg += `<g id="curso-pawn" style="pointer-events:none"><ellipse rx="10" ry="4" class="face"/>`
-      + `<path d="M-7 0 L-3.5 -19 L3.5 -19 L7 0 Z" style="fill:var(--accent);stroke:var(--accent-hi)" vector-effect="non-scaling-stroke" filter="url(#soft)"/>`
-      + `<circle cy="-25" r="6.5" style="fill:var(--accent-hi);stroke:var(--accent)" vector-effect="non-scaling-stroke" filter="url(#soft)"/></g>`;
+    // estudiante: la persona de las demás figuras (KIT.persona). Una luz de acento a sus pies y la tarjeta encendida
+    // la marcan como lo vivo de la escena, como hacía el peón. Se coloca entre los edificios según su profundidad, en cada fotograma
+    svg += `<g id="curso-pawn" style="pointer-events:none"><ellipse class="curso-foco" cx="1" cy="-.5" rx="15" ry="6.5" filter="url(#soft)"/>`
+      + `<g id="curso-alumno">${KIT.persona(0, 0, 50, { insignia: 'curso-badge' })}</g></g>`;
     svg += `<g id="curso-cinta"></g>`;      // ancla de orden de pintado del peón (antes llevaba el texto del canto)
     // rótulos flotantes (no se inclinan con el plano): los pinta KIT.vista a tamaño fijo, en esta capa
     svg += `<g id="curso-ov"></g>`;
     stage.innerHTML = svg;
 
     const $ = id => stage.querySelector('#curso-' + id);
-    const pawn = $('pawn'), ov = $('ov'), cinta = $('cinta');
+    const pawn = $('pawn'), ov = $('ov'), cinta = $('cinta'), alumno = $('alumno');
+    $('badge').classList.add('hot');
     // ancla de cada rótulo [x, y, z, dx, dy] y, para cuando solo cabe uno, el punto del tejado sobre el que se posa
     const TAGS = [[174, 24, 80, -20, -62], [69, 29, 140, -50, -50], [328, 116, 56, 52, -36], [45, 131, 0, -72, 14], [290, 26, 56, 32, -78]];
     const TEJADO = [[174, 29, 66], [69, 29, 138], [328, 116, 64], [45, 131, 44], [290, 26, 52]];
@@ -781,9 +783,16 @@ FIGS.push({
     DOOR[1] = 0; DOOR[2] = LT + 88; DOOR[3] = 2 * LT + LR + (YB - 131); DOOR[4] = LT;
     // arranque encendido y quieto: los cinco edificios vistos y el estudiante en el laboratorio
     const st = { m: 2, s: DOOR[2], auto: false, last: 0, cur: -1, seen: new Set([0, 1, 2, 3, 4]) };
-    const place = () => {
+    // la persona mira hacia donde camina (se refleja si va hacia la izquierda de la pantalla) y sube y baja un poco al andar
+    let lado = 1, px0 = null;
+    const place = (t = 0) => {
       const [xo, yo] = ringPt(st.s), p = Pw(xo, yo, 0), [x, y] = W2(xo, yo);
-      pawn.setAttribute('transform', `translate(${p[0]} ${p[1]}) scale(1.2)`);
+      const anda = px0 != null && Math.abs(p[0] - px0) > .01;
+      if (anda) lado = p[0] > px0 ? 1 : -1;
+      px0 = p[0];
+      const bote = anda ? Math.abs(Math.sin(t / 130)) * 1.4 : 0;
+      pawn.setAttribute('transform', `translate(${p[0].toFixed(2)} ${p[1].toFixed(2)})`);
+      alumno.setAttribute('transform', `translate(0 ${(-bote).toFixed(2)}) scale(${lado} 1)`);
       // orden de pintado: tras todo lo que queda por detrás, antes de lo que queda delante
       let after = -1;
       items.forEach((it, n) => { if (x > it.x1 || y > it.y1) after = n; });
@@ -816,7 +825,7 @@ FIGS.push({
       st.s += Math.sign(d) * Math.min(Math.abs(d), dt * 120);
       const arrived = Math.abs(d) < 0.5 ? st.m : -1;                    // el edificio brilla solo al llegar el peón a su puerta
       if (arrived !== st.cur) { st.cur = arrived; if (arrived >= 0) { st.seen.add(arrived); st.ult = arrived; } render(); }
-      place();
+      place(t);
     });
     KIT.vista(stage, { caja: KIT.caja(P, EXT), hueco: { t: 42, r: 12, b: 12, l: 12 }, pinta(f) { F = f; coloca(); tags(); render(); } });
     place();
