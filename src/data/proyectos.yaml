@@ -31,15 +31,6 @@
       double-checking it, how often they correct it and an audit of the interaction. It is
       built to be run by an AI assistant over MCP, with 39 tools, and everything is logged,
       recording who did each thing. A local, no-code Windows tool.
-  decision:
-    es: "Seguir con un modelo, corregirlo o retirarlo cuando salta una alerta."
-    en: "Keep a model, correct it or withdraw it when an alert fires."
-  comprobacion:
-    es: "Sus cálculos se prueban contra un escenario propio. Falta un caso con un modelo real."
-    en: "Its calculations are tested against a scenario of my own. A case with a real model is still missing."
-  papel:
-    es: "La idea y el diseño son míos. Lo construí con agentes de IA."
-    en: "The idea and the design are mine. I built it with AI agents."
   estado: repo
   url_repo: https://github.com/miguelferre/vigia
   url_descarga: https://github.com/miguelferre/vigia/releases/latest
@@ -72,15 +63,6 @@
       A Spanish adaptation of the AI safety book and course by the Center for AI Safety
       (CAIS). It adds healthcare cases and a monitoring module with
       Vigía as the lab. The whole course runs in the browser, with nothing to install.
-  decision:
-    es: "Aprender seguridad de la IA a tu ritmo, con ejemplos de sanidad."
-    en: "Learn AI safety at your own pace, with healthcare examples."
-  comprobacion:
-    es: "Sin revisión experta todavía. Los cuadernos adaptados no se han ejecutado enteros."
-    en: "No expert review yet. The adapted notebooks have not been run end to end."
-  papel:
-    es: "Adapté el libro y el curso de CAIS con agentes de IA. Los casos de sanidad son míos."
-    en: "I adapted the CAIS book and course with AI agents. The healthcare cases are mine."
   estado: live
   url_live: https://miguelferre.github.io/curso-seguridad-y-gobernanza-ia/
   url_repo: https://github.com/miguelferre/curso-seguridad-y-gobernanza-ia
@@ -112,15 +94,6 @@
       Una web que cruza una ruta GPX con las observaciones de iNaturalist y te da lo que vive junto al camino. Lo enseña en un mapa, en un cuadro de la naturaleza al modo de Humboldt, con cada especie a su altura, y en una guía en PDF configurable para llevar en la mochila. El GPX no sale de tu navegador.
     en: >-
       A website that crosses a GPX route with iNaturalist observations and gives you what lives along the path. It shows it on a map, in a nature plate in the manner of Humboldt, with each species at its height, and in a configurable PDF guide to carry in your backpack. The GPX never leaves your browser.
-  decision:
-    es: "Elegir ruta y mes según las especies que otros ya vieron allí."
-    en: "Choose a route and a month by the species other people already saw there."
-  comprobacion:
-    es: "Sin validar contra un inventario de campo. Un cero solo dice que nadie lo anotó."
-    en: "Not validated against a field inventory. A zero only means nobody recorded it."
-  papel:
-    es: "La idea y la ruta de ejemplo son mías. La web la hice con agentes de IA."
-    en: "The idea and the example route are mine. I made the website with AI agents."
   estado: live
   url_live: https://miguelferre.github.io/wikinatu/
   url_repo: https://github.com/miguelferre/wikinatu
@@ -142,15 +115,6 @@
       Un relato con mapas, capítulo a capítulo, de los incendios de 2025 en Galicia: dónde ardió, cuánto y con qué severidad, medido con imágenes de satélite.
     en: >-
       A map story, chapter by chapter, of the 2025 wildfires in Galicia: where it burned, how much and how severely, measured from satellite images.
-  decision:
-    es: "Entender qué ardió en 2025 y por qué, sin ser especialista."
-    en: "Understand what burned in 2025 and why, without being a specialist."
-  comprobacion:
-    es: "En Larouco-Seadur medí 24.451 ha con satélite. El dato oficial es 31.778."
-    en: "In Larouco-Seadur I measured 24,451 ha from satellite. The official figure is 31,778."
-  papel:
-    es: "Sobre el storymap de un equipo, hice el procesado, los gráficos y dos capítulos. Las últimas mejoras las hice con agentes de IA."
-    en: "On a team's storymap, I did the processing, the charts and two chapters. I made the latest improvements with AI agents."
   estado: live
   url_live: https://miguelferre.github.io/STORYMAP_INCENDIOS_GALICIA_2025/
   url_repo: https://github.com/miguelferre/STORYMAP_INCENDIOS_GALICIA_2025
@@ -191,15 +155,6 @@
       Un índice de vida saludable para cada barrio de Madrid, hecho con datos abiertos: comida sana, deporte, parques y arbolado. Se consulta en un dashboard interactivo. La regla 3-30-300 pide ver 3 árboles desde casa, un 30 % de cobertura arbórea en el barrio y un parque a menos de 300 metros.
     en: >-
       A healthy-living index for every Madrid neighbourhood, built from open data: healthy food, sport, parks and tree cover. You explore it in an interactive dashboard. The 3-30-300 rule asks for 3 trees visible from home, 30 % tree canopy cover in the neighbourhood and a park within 300 metres.
-  decision:
-    es: "Ver qué barrios tienen peor acceso a comida sana, deporte y verde."
-    en: "See which neighbourhoods have the worst access to healthy food, sport and green space."
-  comprobacion:
-    es: "Sin validación formal. Lo crucé con la renta del INE y la relación es débil."
-    en: "No formal validation. I crossed it with INE income data and the link is weak."
-  papel:
-    es: "Lo empecé en un curso de SIG y lo rehice en 2026 con agentes de IA."
-    en: "I started it in a GIS course and rebuilt it in 2026 with AI agents."
   estado: live
   url_live: https://miguelferre.github.io/Madrid_HLI/
   url_repo: https://github.com/miguelferre/Madrid_HLI
@@ -238,15 +193,6 @@
       Una app que analiza el tiempo, el mar y la distancia, y te dice si hoy en Galicia toca playa o ruta por el monte, adaptándose a tus preferencias.
     en: >-
       An app that checks the weather, the sea and the distance, and tells you whether today in Galicia calls for the beach or a mountain hike, adapting to your preferences.
-  decision:
-    es: "Decidir cada mañana entre playa y ruta, y a cuál ir."
-    en: "Decide each morning between beach and hike, and which one to go to."
-  comprobacion:
-    es: "Contrasté las banderas azules con la lista oficial. Nadie ha comprobado si el veredicto acierta."
-    en: "I checked the blue flags against the official list. Nobody has checked whether the verdict is right."
-  papel:
-    es: "Pensé la idea y las reglas de puntuación. La app la programé con agentes de IA."
-    en: "I came up with the idea and the scoring rules. I coded the app with AI agents."
   estado: repo
   figura: praia-ou-montana
   metricas:
@@ -279,15 +225,6 @@
       Un comparador de ciudades según su clima, con las previsiones de futuro incluidas, para saber qué ciudades se adaptan mejor a tus gustos.
     en: >-
       A comparator of cities by their climate, future projections included, to find out which cities best suit your tastes.
-  decision:
-    es: "Elegir ciudad por su clima de hoy y por el que tendrá en 2050."
-    en: "Choose a city by its climate today and the one it will have in 2050."
-  comprobacion:
-    es: "Seis valores reales encajan en sus rangos físicos. El 2050 es tendencia, no recuento."
-    en: "Six real values fall within their physical ranges. The 2050 view is a trend, not a count."
-  papel:
-    es: "Decidí el alcance y el diseño. El código lo escribí con agentes de IA."
-    en: "I decided the scope and the design. I wrote the code with AI agents."
   estado: live
   url_live: https://climatch.app
   captura: /capturas/climatch.webp
@@ -323,15 +260,6 @@
       Un atlas que dibuja los aminoácidos alrededor del azúcar como estrellas de un cielo: cuanto más cerca, más brillan. Superpone todas las estructuras del PDB de una familia, y se ve dónde la evolución dejó cada residuo en su sitio y dónde lo soltó. Cinco familias. Solo GH1 da una historia limpia, la posición 333; en las otras salen hipótesis, no resultados. Es mi TFM de 2020 rehecho con datos actuales.
     en: >-
       An atlas that draws the amino acids around the sugar as stars in a sky: the closer, the brighter. It stacks every PDB structure of a family, so you can see where evolution kept each residue in place and where it let go. Five families. Only GH1 gives a clean story, position 333; the others give hypotheses, not results. It is my 2020 master's thesis, redone with current data.
-  decision:
-    es: "Mirar una familia de enzimas desde el azúcar hacia fuera. No es ciencia nueva."
-    en: "Look at a family of enzymes from the sugar outwards. It is not new science."
-  comprobacion:
-    es: "En GH1 reproduce la tabla de mi TFM de 2020 en 58 de 64 proteínas."
-    en: "In GH1 it reproduces the table from my 2020 master's thesis in 58 of 64 proteins."
-  papel:
-    es: "Lo rehice con agentes de IA a partir de mi TFM del IQS."
-    en: "I rebuilt it with AI agents from my master's thesis at IQS."
   estado: live
   url_live: https://miguelferre.github.io/easimap/
   url_repo: https://github.com/miguelferre/easimap
@@ -353,15 +281,6 @@
       Una adaptación de usaciv, de Andrej Karpathy, con datos públicos gallegos. Unos 11.400 hexágonos de 1 km con el relieve del IGN y el suelo de ESA WorldCover; las comarcas hacen de estados y los concellos de condados. Las lentes enseñan población, renta, trabajo, clima, incendios e inundación, y cada fuente tiene su licencia revisada.
     en: >-
       An adaptation of Andrej Karpathy's usaciv with Galician open data. About 11,400 hexagons of 1 km with IGN terrain and ESA WorldCover land cover; comarcas act as states and municipalities as counties. The lenses show population, income, work, climate, wildfires and floods, and each source has its licence checked.
-  decision:
-    es: "Comparar comarcas. Por ejemplo, si la FP que ofertan encaja con sus empresas."
-    en: "Compare Galician counties. For example, whether the vocational training they offer fits their companies."
-  comprobacion:
-    es: "Revisé las licencias y retiré lo que no dejaban usar. No contrasté las cifras."
-    en: "I reviewed the licences and removed what could not be used. I did not cross-check the figures."
-  papel:
-    es: "Adapté usaciv, de Andrej Karpathy, a los datos de Galicia. Lo hice con agentes de IA."
-    en: "I adapted usaciv, by Andrej Karpathy, to Galician data. I did it with AI agents."
   estado: live
   url_live: https://miguelferre.github.io/galiciaciv/
   url_repo: https://github.com/miguelferre/galiciaciv
@@ -384,15 +303,6 @@
       Una galería de siete mapas. Cinco son de agua y dos, de Galicia en relieve. Ríos dibujados como modelos de elevación relativa (REM), que quitan la pendiente del valle y dejan ver el cauce; una ría de tierra y mar con LiDAR y batimetría; y la misma ría sobre una carta náutica de 1838. Cada mapa dice de qué datos sale y con qué licencia.
     en: >-
       A gallery of seven maps. Five are of water and two of Galicia in relief. Rivers drawn as relative elevation models (REM), which remove the slope of the valley so the channels show; a ria of land and sea from LiDAR and bathymetry; and the same ria on an 1838 nautical chart. Each map says which data it comes from and under which licence.
-  decision:
-    es: "Ver la forma de ríos y rías dibujada con datos de relieve."
-    en: "See the shape of rivers and rias drawn from elevation data."
-  comprobacion:
-    es: "Cada mapa cita sus datos y su licencia. Uno tiene una fuente sin confirmar."
-    en: "Each map cites its data and licence. One has an unconfirmed source."
-  papel:
-    es: "Elegí los sitios, los datos y el aspecto de cada mapa. Los hice con agentes de IA."
-    en: "I chose the places, the data and the look of each map. I made them with AI agents."
   estado: live
   url_live: https://miguelferre.github.io/mapas/
   url_repo: https://github.com/miguelferre/mapas
