@@ -20,15 +20,14 @@
    },
    "modo": "posa",
    "sitio": {
-    "en": "h1",
-    "letra": "M",
-    "x": 0.205,
-    "movil": {
-     "x": 0.91,
-     "hunde": 2.5
-    }
+    "en": ".boton--lleno",
+    "n": 0,
+    "x": 0.88,
+    "xen": 0.6,
+    "y": 0,
+    "hunde": 1.5
    },
-   "alto": 41.9,
+   "alto": 26,
    "razon": 1.2525,
    "ax": 0.609,
    "ay": 0.986,
@@ -53,14 +52,15 @@
    },
    "modo": "posa",
    "sitio": {
-    "en": ".boton--lleno",
-    "n": 0,
-    "x": 0.88,
-    "xen": 0.6,
-    "y": 0,
-    "hunde": 1.5
+    "en": "h1",
+    "letra": "M",
+    "x": 0.205,
+    "movil": {
+     "x": 0.91,
+     "hunde": 2.5
+    }
    },
-   "alto": 29.4,
+   "alto": 39.2,
    "razon": 1.2319,
    "ax": 0.629,
    "ay": 0.985,
