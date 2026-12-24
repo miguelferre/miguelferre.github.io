@@ -18,8 +18,8 @@ const s = t(lang);
 const tituloCompleto = titulo === 'Miguel Ferreiro García' ? titulo : `${titulo} · Miguel Ferreiro García`;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const urlAlterna = new URL(alterna, Astro.site);
-// Imagen de la tarjeta al compartir (scripts/og_image.py). Solo lleva el nombre: vale para ES y EN.
-const tarjeta = new URL('/og-image.png', Astro.site);
+// Imagen de la tarjeta al compartir, una por idioma (scripts/og_image.py). El número cambia con el dibujo: las redes guardan la imagen por su dirección.
+const tarjeta = new URL(`/compartir-${lang}-1.jpg`, Astro.site);
 
 const enlaces = [
   { id: 'inicio', href: rutas.inicio[lang], texto: s.nav.inicio },
