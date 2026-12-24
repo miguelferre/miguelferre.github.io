@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Climatch: me mudo con mi clima</title>
+<style>
+@font-face{font-family:Allo;src:url('../../fonts/AlloVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--oscuro:#121514;--claro:#AAAFAD;--acento:#717977;--foco:#D29458;--dato:#121514;--suave:#AAAFAD;--papel:#FBFAF6;--tinta:#211F2B;--gris:#5F5C6C;--linea:#B9B6C2}
+*{box-sizing:border-box} html,body{margin:0;height:100%;overflow:hidden} html{background:var(--papel)}
+body{display:grid;place-items:center;font-family:Allo,system-ui,sans-serif;color:var(--tinta)}
+#f{position:relative;aspect-ratio:1.5000;width:min(100vw,calc(100vh*1.5000));container-type:inline-size}
+#f video,#f img{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:multiply} #f svg{position:absolute;inset:0;width:100%;height:100%}
+html.quieta video{display:none} html:not(.quieta) #f.anda img{visibility:hidden}
+.r{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-100%);font-weight:600;font-size:clamp(12px,2.5cqw,16px);line-height:1.2;text-align:center;white-space:nowrap;text-shadow:0 0 3px var(--papel),0 0 3px var(--papel),0 0 6px var(--papel);transition:opacity .35s}
+.r.i{transform:translate(0,-50%);text-align:left}.r.d{transform:translate(-100%,-50%);text-align:right} .r.off{opacity:0}
+.r small{display:block;font-weight:450;font-size:max(12px,.82em);color:var(--gris);font-variant-numeric:tabular-nums}
+.r.letrero{text-shadow:none;letter-spacing:0;font-size:clamp(11.5px,2.4cqw,16px)}
+.r.chapa{background:var(--papel);padding:1px 7px 2px;border-radius:6px;text-shadow:none}
+html.estrecha .r{left:var(--xe,var(--x));top:var(--ye,var(--y))} html.estrecha .r small{display:none} html.estrecha .min{display:none} html.estrecha .r.parte{white-space:normal;width:min-content;line-height:1.1}
+.ley{position:absolute;left:max(10px,3.4%);bottom:max(10px,4.8%);display:grid;gap:.25em;font-weight:500;font-size:clamp(12px,2.2cqw,14px);line-height:1.25}.ley b{font-weight:600}.ley em{font-style:normal}.ley span{display:flex;align-items:center;gap:.5em}.ley i{width:.95em;height:.95em;border-radius:.25em}
+g.r{transform:none}.punto{fill:var(--linea)}.g{stroke:var(--linea);stroke-width:1.2;vector-effect:non-scaling-stroke;fill:none}
+</style></head><body>
+<div id="f" role="img" aria-label="Climatch: me mudo con mi clima" data-en="Climatch: I move with my climate"><img alt="" data-u="climatch-fija"><video muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video><svg viewBox="0 0 1200 800.0" aria-hidden="true"></svg><span class="r" data-i="0" data-t="0.9239,0.1413" style="--x:59.58%;--y:11.53%" data-en="Today|">Hoy</span><span class="r" data-i="1" data-t="0.1594,0.9022" style="--x:59.58%;--y:11.53%" data-en="2050|">2050</span><span class="r" data-i="2" data-t="0.9565,0.1413" style="--x:35.23%;--y:40.24%" data-en="Your climate|">Tu clima</span><span class="r" data-i="3" data-t="0.3188,0.8478" style="--x:80.31%;--y:40.24%" data-en="Your climate|">Tu clima</span></div>
+<script>
+(()=>{const h=document.documentElement,q=new URLSearchParams(location.search),en=q.get('lang')==='en',f=document.getElementById('f'),v=f.querySelector('video'),im=f.querySelector('img'),SEG=13.8,FIJA=0.75000;
+h.lang=en?'en':'es';if(en){document.title=f.dataset.en;f.setAttribute('aria-label',f.dataset.en);f.querySelectorAll('[data-en]').forEach(e=>{const t=e.dataset.en.split('|');e.firstChild.nodeValue=t[0];const s=e.querySelector('small');if(s)s.textContent=t[1]})}
+if(q.has('compacto'))h.classList.add('compacto');
+// el vídeo va sobre blanco: se multiplica por el color que la página tenga detrás del iframe
+const papel=()=>{let c=q.has('fondo')?'#'+q.get('fondo'):'';try{for(let e=window.frameElement;!c&&e;e=e.parentElement){const b=getComputedStyle(e).backgroundColor;if(!/^(transparent|rgba\(.*, 0\))$/.test(b))c=b}}catch{}if(c)h.style.setProperty('--papel',c)};papel();addEventListener('load',()=>setTimeout(papel,700));
+const n=()=>f.clientWidth*devicePixelRatio>800?1200:720,V=[...f.querySelectorAll('[data-t]')].map(e=>[e,...e.dataset.t.split(',').map(Number)]);let puesto=0;
+const rotulos=t=>V.forEach(([e,a,b])=>e.classList.toggle('off',!(a<=b?t>=a&&t<=b:t>=a||t<=b)));
+const talla=()=>{h.classList.toggle('estrecha',f.clientWidth<=430);const w=n();if(w>puesto){puesto=w;im.src=im.dataset.u+'-'+w+'.webp';if(v.src)carga()}
+const c=f.getBoundingClientRect();f.querySelectorAll('polyline[data-i]').forEach(l=>{const s=f.querySelector('span[data-i="'+l.dataset.i+'"]'),b=s.getBoundingClientRect();if(!b.width)return;const p=l.points,x=p.getItem(0),d=s.classList.contains('d');x.x=((d?b.left:b.right)-c.left+(d?-6:6))*1200/c.width;p.replaceItem(x,0)})};
+let vis=false,parada=false,seg=q.has('seg')?+q.get('seg'):null;const mr=matchMedia('(prefers-reduced-motion: reduce)');
+const carga=()=>{const t=v.currentTime||seg||FIJA*SEG;v.src='climatch-'+puesto+'.mp4';v.addEventListener('loadedmetadata',()=>{v.currentTime=seg??t},{once:true})};
+const p=()=>{const quieta=mr.matches||q.has('still');h.classList.toggle('quieta',quieta);if(quieta){v.pause();rotulos(FIJA);return}
+if(!v.src&&(vis||seg!==null))carga();if(vis&&!parada&&seg===null)v.play().catch(()=>{});else v.pause()};
+// la imagen fija se retira cuando el vídeo ya pinta: es el mismo fotograma en el que arranca
+const pinta=()=>{f.classList.add('anda');f.dataset.listo=1};v.addEventListener('seeked',()=>{rotulos(v.currentTime/SEG);if(seg!==null)pinta()});v.addEventListener('playing',pinta);
+const tic=()=>{if(!v.paused)rotulos(v.currentTime/SEG);if(V.length)requestAnimationFrame(tic)};tic();rotulos(FIJA);
+talla();document.fonts.ready.then(talla);addEventListener('resize',talla);mr.addEventListener('change',p);
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;p()},{threshold:.15}).observe(f);document.addEventListener('visibilitychange',()=>document.hidden?v.pause():p());f.addEventListener('click',()=>{parada=!parada;p()});
+})();
+</script></body></html>

@@ -3,6 +3,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Etiqueta from './Etiqueta.astro';
 import Icono from './Icono.astro';
+import { figura } from '../data/figura';
 import { t, cifra, lineasDe, resumenLineas, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -18,22 +19,22 @@ const s = t(lang).exploracion;
 const lineas = lineasDe(d, lang);
 ---
 
-<article class:list={['tarjeta', `tarjeta--${tamano}`]}>
+<article class:list={['tarjeta', `tarjeta--${tamano}`]} id={`p-${proyecto.id}`}>
   {d.figura ? (
     <div class="tarjeta__figura" aria-hidden="true">
-      <iframe src={`/figuras/${d.figura}.html?lang=${lang}&compacto`} title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+      <iframe src={figura(d.figura, lang, true)} title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
     </div>
   ) : d.captura && (
     <img class="tarjeta__captura" src={d.captura} alt="" width="1280" height="800" loading="lazy" />
   )}
   <div class="tarjeta__cuerpo">
     <div class="tarjeta__fila">
-      <span class="tarjeta__nombre">{d.nombre}</span>
+      {d.pregunta.es !== d.nombre && <span class="tarjeta__nombre">{d.nombre}</span>}
       <Etiqueta texto={d.sector[lang]} />
     </div>
     <h3 class="tarjeta__titulo">{d.pregunta[lang]}</h3>
     {d.metricas?.[0] && (
-      <p class="tarjeta__cifra"><span class="tarjeta__cifra-valor">{cifra(d.metricas[0].valor, lang)}</span> {d.metricas[0].etiqueta[lang]}</p>
+      <p class="tarjeta__cifra"><span class="tarjeta__cifra-valor">{cifra(d.metricas[0].valor, lang)}</span> {d.metricas[0].etiqueta[lang].replace(/(\d)-(?=\d)/g, "$1\u2011")}</p>
     )}
     <p class="tarjeta__resumen">{d.resumen[lang]}</p>
     {lineas.length > 0 && (tamano === 'compacta' ? (
@@ -51,7 +52,8 @@ const lineas = lineasDe(d, lang);
     {(d.url_live || d.url_repo) && (
       <div class="botones tarjeta__botones">
         {d.url_live && <a class="boton boton--lleno" href={d.url_live} target="_blank" rel="noopener" aria-label={`${s.abrir} ${d.nombre}`}>{s.abrir}</a>}
-        {d.url_repo && <a class="boton boton--icono" href={d.url_repo} target="_blank" rel="noopener" aria-label={`${d.nombre} ${lang === 'es' ? 'en' : 'on'} GitHub`} title="GitHub"><Icono nombre="github" /></a>}
+        {!d.url_live && d.url_repo && <a class="boton boton--lleno" href={d.url_repo} target="_blank" rel="noopener" aria-label={`${lang === 'es' ? 'Ver el código de' : 'View the code of'} ${d.nombre}`}><Icono nombre="github" />{lang === 'es' ? 'Ver código' : 'View code'}</a>}
+        {d.url_live && d.url_repo && <a class="boton boton--icono" href={d.url_repo} target="_blank" rel="noopener" aria-label={`${d.nombre} ${lang === 'es' ? 'en' : 'on'} GitHub`} title="GitHub"><Icono nombre="github" /></a>}
       </div>
     )}
   </div>
@@ -71,7 +73,7 @@ const lineas = lineasDe(d, lang);
   .tarjeta__captura {
     object-fit: cover;
     object-position: top;
-    background: #e8e4da;
+    background: #ECEBE8;
   }
   .tarjeta { display: flex; flex-direction: column; }
   /* Toda la tarjeta abre el proyecto: el botón principal la cubre entera. El icono de GitHub queda por encima.

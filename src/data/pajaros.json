@@ -1,0 +1,299 @@
+{
+ "inicial": "ferreirino-azul",
+ "aves": {
+  "petirrojo": {
+   "es": "Petirrojo",
+   "en": "Robin",
+   "color": {
+    "acento": "#263152",
+    "acento-oscuro": "#0B1331",
+    "acento-suave": "#EDEFF4",
+    "acento-borde": "#B9C0D0",
+    "relieve-a": "#BBC7E4",
+    "relieve-a-alta": "#606C8C",
+    "relieve-b": "#F5B085",
+    "relieve-b-alta": "#A27D71",
+    "relieve-c": "#8995B4",
+    "relieve-c-alta": "#344060",
+    "relieve-d": "#F8CCB0",
+    "relieve-d-alta": "#F5B085"
+   },
+   "modo": "posa",
+   "sitio": {
+    "en": "h1",
+    "letra": "M",
+    "x": 0.205,
+    "movil": {
+     "x": 0.91,
+     "hunde": 2.5
+    }
+   },
+   "alto": 41.9,
+   "razon": 1.2525,
+   "ax": 0.609,
+   "ay": 0.986,
+   "b": true
+  },
+  "ferreirino-azul": {
+   "es": "Ferreiriño azul",
+   "en": "Blue tit",
+   "color": {
+    "acento": "#1758A5",
+    "acento-oscuro": "#0E3A75",
+    "acento-suave": "#E8F0FB",
+    "acento-borde": "#A9C2E4",
+    "relieve-a": "#80B0F8",
+    "relieve-a-alta": "#1758A5",
+    "relieve-b": "#EBD23C",
+    "relieve-b-alta": "#938D40",
+    "relieve-c": "#4680CA",
+    "relieve-c-alta": "#10325E",
+    "relieve-d": "#F2E280",
+    "relieve-d-alta": "#EBD23C"
+   },
+   "modo": "posa",
+   "sitio": {
+    "en": ".boton--lleno",
+    "n": 0,
+    "x": 0.88,
+    "xen": 0.6,
+    "y": 0,
+    "hunde": 1.5
+   },
+   "alto": 29.4,
+   "razon": 1.2319,
+   "ax": 0.629,
+   "ay": 0.985,
+   "b": true
+  },
+  "pito-real": {
+   "es": "Pito real",
+   "en": "Green woodpecker",
+   "color": {
+    "acento": "#6F782A",
+    "acento-oscuro": "#4E5501",
+    "acento-suave": "#EFF0E7",
+    "acento-borde": "#BEC3A6",
+    "relieve-a": "#A5A467",
+    "relieve-a-alta": "#6F782A",
+    "relieve-b": "#F9E918",
+    "relieve-b-alta": "#B0A718",
+    "relieve-c": "#878C45",
+    "relieve-c-alta": "#4E501C",
+    "relieve-d": "#FBF169",
+    "relieve-d-alta": "#F9E918"
+   },
+   "modo": "trepa",
+   "sitio": {
+    "en": ".tarjeta__figura",
+    "n": 5,
+    "x": 1,
+    "y": 0.42,
+    "movil": {
+     "esc": 0.66
+    }
+   },
+   "alto": 72.3,
+   "razon": 0.5035,
+   "ax": 0.047,
+   "ay": 0.462,
+   "b": true
+  },
+  "arrendajo": {
+   "es": "Arrendajo",
+   "en": "Eurasian jay",
+   "color": {
+    "acento": "#5F3838",
+    "acento-oscuro": "#3D191A",
+    "acento-suave": "#F4EDED",
+    "acento-borde": "#CEBBBA",
+    "relieve-a": "#87A9CC",
+    "relieve-a-alta": "#5A7896",
+    "relieve-b": "#E6B2B0",
+    "relieve-b-alta": "#B08180",
+    "relieve-c": "#6E8EAE",
+    "relieve-c-alta": "#5E4850",
+    "relieve-d": "#EFCDCC",
+    "relieve-d-alta": "#E6B2B0"
+   },
+   "modo": "asoma-lado",
+   "sitio": {
+    "en": ".tarjeta__figura",
+    "n": 2,
+    "x": 0,
+    "y": 0.7,
+    "movil": {
+     "n": 3,
+     "y": -0.24,
+     "pantalla": 1
+    }
+   },
+   "alto": 43.5,
+   "razon": 1.0547,
+   "ax": 1,
+   "ay": 0.281,
+   "b": true
+  },
+  "jilguero": {
+   "es": "Jilguero",
+   "en": "Goldfinch",
+   "color": {
+    "acento": "#80130A",
+    "acento-oscuro": "#4F0000",
+    "acento-suave": "#FBEBE8",
+    "acento-borde": "#E3B3AA",
+    "relieve-a": "#C99F78",
+    "relieve-a-alta": "#956D4A",
+    "relieve-b": "#C33627",
+    "relieve-b-alta": "#7D2820",
+    "relieve-c": "#AC845F",
+    "relieve-c-alta": "#352922",
+    "relieve-d": "#D87C73",
+    "relieve-d-alta": "#C33627"
+   },
+   "modo": "posa",
+   "sitio": {
+    "en": "h2",
+    "n": 2,
+    "letra": "→",
+    "x": 0.3
+   },
+   "alto": 37.0,
+   "razon": 1.0493,
+   "ax": 0.664,
+   "ay": 0.985,
+   "b": true
+  },
+  "frailecillo": {
+   "es": "Frailecillo",
+   "en": "Puffin",
+   "color": {
+    "acento": "#CB3E2B",
+    "acento-oscuro": "#9E1503",
+    "acento-suave": "#FEEAE6",
+    "acento-borde": "#EBAFA4",
+    "relieve-a": "#D5D2CD",
+    "relieve-a-alta": "#8DA3CD",
+    "relieve-b": "#F7523E",
+    "relieve-b-alta": "#9D3A2C",
+    "relieve-c": "#ADB8CD",
+    "relieve-c-alta": "#343840",
+    "relieve-d": "#FA8F82",
+    "relieve-d-alta": "#F7523E"
+   },
+   "modo": "asoma-arriba",
+   "sitio": {
+    "en": ".tarjeta__figura",
+    "n": 6,
+    "x": 0.2,
+    "y": 0,
+    "estrecho": {
+     "n": 7
+    }
+   },
+   "alto": 36.3,
+   "razon": 1.375,
+   "ax": 0.613,
+   "ay": 1,
+   "b": true
+  },
+  "abejaruco": {
+   "es": "Abejaruco",
+   "en": "Bee-eater",
+   "color": {
+    "acento": "#1F471E",
+    "acento-oscuro": "#002800",
+    "acento-suave": "#EBF1EB",
+    "acento-borde": "#B4C6B3",
+    "relieve-a": "#92C1B1",
+    "relieve-a-alta": "#388F71",
+    "relieve-b": "#F8C806",
+    "relieve-b-alta": "#A19410",
+    "relieve-c": "#60A68E",
+    "relieve-c-alta": "#255933",
+    "relieve-d": "#FADB5D",
+    "relieve-d-alta": "#F8C806"
+   },
+   "modo": "vuela",
+   "sitio": {
+    "en": "h2",
+    "n": 1,
+    "x": 0.88,
+    "y": -0.05,
+    "estrecho": {
+     "x": 0.9,
+     "y": -0.1
+    }
+   },
+   "alto": 50.9,
+   "razon": 1.236,
+   "ax": 0.559,
+   "ay": 0.518,
+   "b": true
+  },
+  "martin-pescador": {
+   "es": "Martín pescador",
+   "en": "Kingfisher",
+   "color": {
+    "acento": "#0960A0",
+    "acento-oscuro": "#003F6D",
+    "acento-suave": "#E8F0F9",
+    "acento-borde": "#A7C3DF",
+    "relieve-a": "#5ECEFF",
+    "relieve-a-alta": "#0960A0",
+    "relieve-b": "#FFB068",
+    "relieve-b-alta": "#9A7E60",
+    "relieve-c": "#2F92CB",
+    "relieve-c-alta": "#043F66",
+    "relieve-d": "#FFCC9D",
+    "relieve-d-alta": "#FFB068"
+   },
+   "modo": "vuela",
+   "sitio": {
+    "en": ".tarjeta__figura",
+    "n": 8,
+    "x": 0.86,
+    "y": 0,
+    "sobre": 12,
+    "movil": {
+     "esc": 0.72,
+     "sobre": 8
+    }
+   },
+   "alto": 65.6,
+   "razon": 0.5781,
+   "ax": 0.534,
+   "ay": 0.439,
+   "b": true
+  },
+  "abubilla": {
+   "es": "Abubilla",
+   "en": "Hoopoe",
+   "color": {
+    "acento": "#986029",
+    "acento-oscuro": "#713F02",
+    "acento-suave": "#F6EEE7",
+    "acento-borde": "#D3BBA6",
+    "relieve-a": "#AAAFAD",
+    "relieve-a-alta": "#717977",
+    "relieve-b": "#D29458",
+    "relieve-b-alta": "#85613D",
+    "relieve-c": "#8B918F",
+    "relieve-c-alta": "#2A2E2D",
+    "relieve-d": "#E2B992",
+    "relieve-d-alta": "#D29458"
+   },
+   "modo": "linea",
+   "sitio": {
+    "en": ".camino__etiqueta",
+    "n": 6,
+    "x": 0.94
+   },
+   "alto": 57.0,
+   "razon": 1.242,
+   "ax": 0.523,
+   "ay": 0.988,
+   "b": true
+  }
+ }
+}

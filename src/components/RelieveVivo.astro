@@ -1,0 +1,79 @@
+---
+// Relieve de columnas en movimiento (WebGL2, src/relieve). Dos usos, con el mismo reloj:
+// - portada: fondo de la cabecera, con el botón de pausa. Decorativo: sin datos reales ni rótulos.
+// - cierre: franja al final de la página, decorativa.
+// Los colores salen de --relieve-a, -b, -c y -d (y sus «-alta»), en global.css: tonos de la paleta activa.
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; modo: 'portada' | 'cierre' }
+const { lang, modo } = Astro.props;
+const es = lang === 'es';
+---
+{modo === 'portada' ? (
+  <div class="relieve relieve--portada" data-relieve="portada">
+    <div class="relieve__lienzo" aria-hidden="true"><canvas></canvas><img class="relieve__fija" data-src="/portada/relieve-fijo.webp" alt="" hidden /></div>
+    <div class="relieve__pie">
+      <button type="button" class="relieve__pausa" hidden data-pausa={es ? 'Pausar la animación' : 'Pause animation'} data-sigue={es ? 'Reanudar la animación' : 'Resume animation'} aria-label={es ? 'Pausar la animación' : 'Pause animation'}>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="p" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="s" d="M5 3l8 5-8 5z" /></svg>
+      </button>
+    </div>
+  </div>
+) : (
+  <footer class="relieve relieve--cierre" data-relieve="cierre" aria-hidden="true">
+    <div class="relieve__lienzo"><canvas></canvas><img class="relieve__fija" data-src="/portada/relieve-fijo.webp" alt="" hidden /></div>
+  </footer>
+)}
+<script>
+  import { monta, pausa, parado } from '../relieve/vivo.js';
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-relieve]').forEach((h) => {
+    const modo = h.dataset.relieve!, lienzo = h.querySelector('canvas')!, fija = h.querySelector<HTMLImageElement>('.relieve__fija')!, b = h.querySelector('button');
+    // Sin WebGL2: el fotograma de Blender, teñido con el color de la paleta
+    const sinRelieve = () => { fija.src = fija.dataset.src!; fija.hidden = false; lienzo.hidden = true; h.classList.add('fijo', 'listo'); if (b) b.hidden = true; };
+    h.addEventListener('sin-relieve', sinRelieve);
+    const portada = h.closest('.portada');
+    const evita = [...(portada?.querySelectorAll('h1, .lema, .subtitulo p, .botones') ?? []), ...h.querySelectorAll('.relieve__pie')];
+    let y: ReturnType<typeof monta> = null;
+    try {
+      y = monta(lienzo, { modo, lang: document.documentElement.lang, evita });
+    } catch (e) { console.warn(e); }
+    if (!y) return sinRelieve();
+    requestAnimationFrame(() => h.classList.add('listo'));
+    if (b && !quieto.matches) {
+      b.hidden = false;
+      b.addEventListener('click', () => { pausa(!parado()); h.classList.toggle('parado', parado()); b.setAttribute('aria-label', (parado() ? b.dataset.sigue : b.dataset.pausa)!); });
+    }
+  });
+</script>
+<style>
+  .relieve { margin: 0; pointer-events: none; }
+  .relieve__lienzo { position: absolute; inset: 0; }
+  .relieve canvas, .relieve__fija { display: block; width: 100%; height: 100%; }
+  .relieve canvas[hidden], .relieve__fija[hidden], .relieve__pausa[hidden] { display: none; }
+  .relieve__fija { object-fit: cover; filter: grayscale(1); }
+  .relieve.fijo .relieve__lienzo { isolation: isolate; }
+  .relieve.fijo .relieve__lienzo::after { content: ''; position: absolute; inset: 0; background: var(--relieve-a); mix-blend-mode: soft-light; }
+  .relieve__lienzo { opacity: 0; transition: opacity 700ms; }
+  .relieve.listo .relieve__lienzo { opacity: 1; }
+
+  .relieve--portada { position: absolute; inset: 0; z-index: 0; }
+  .relieve__pie { position: absolute; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 32px); pointer-events: auto; }
+  .relieve__pausa { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px solid var(--borde); border-radius: 50%; background: var(--fondo); color: var(--tinta-2); cursor: pointer; position: relative; transition: background-color 60ms, color 60ms; }
+  .relieve__pausa::after { content: ''; position: absolute; inset: -7px; }
+  .relieve__pausa:hover { background: var(--acento-suave); color: var(--acento); transition-duration: 80ms; }
+  .relieve__pausa path { fill: currentColor; }
+  .relieve .s, .relieve.parado .p { display: none; }
+  .relieve.parado .s { display: inline; }
+  .relieve--portada.fijo .relieve__lienzo { -webkit-mask-image: linear-gradient(90deg, #0000 41%, #0008 58%, #000 78%), linear-gradient(0deg, #0000, #000 50% 76%, #0000); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #0000 41%, #0008 58%, #000 78%), linear-gradient(0deg, #0000, #000 50% 76%, #0000); mask-composite: intersect; }
+
+  /* Pie: sube por detrás del final de la sección y se deshace hacia arriba */
+  .relieve--cierre { position: relative; z-index: -1; height: clamp(230px, 24vw, 340px); margin-top: calc(-1 * clamp(40px, 6vw, 90px)); }
+  .relieve--cierre.fijo .relieve__lienzo { -webkit-mask-image: linear-gradient(180deg, #0000, #000 58%); mask-image: linear-gradient(180deg, #0000, #000 58%); }
+
+  @media (max-width: 1100px) {
+    .relieve--portada { top: auto; height: 400px; }
+    .relieve--portada.fijo .relieve__lienzo { -webkit-mask-image: linear-gradient(180deg, #0000, #000 40% 55%, #0000 96%); mask-image: linear-gradient(180deg, #0000, #000 40% 55%, #0000 96%); -webkit-mask-composite: source-over; mask-composite: add; }
+    .relieve__fija { object-position: 68% 60%; }
+  }
+  @media (max-width: 600px) { .relieve--portada { height: 380px; } .relieve__pie { right: 12px; bottom: 8px; } }
+  @media (prefers-reduced-motion: reduce) { .relieve__lienzo { transition: none; } }
+</style>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/limpio.css';
 import { t, rutas, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -29,7 +30,7 @@ const enlaces = [
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class="limpio">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -84,6 +85,7 @@ const enlaces = [
     <main id="contenido">
       <slot />
     </main>
+    <slot name="pie" />
 
   </body>
 </html>
@@ -134,7 +136,7 @@ const enlaces = [
     top: 0;
     z-index: 30;
     border-bottom: 1px solid transparent;
-    background: rgba(246, 244, 239, 0.82);
+    background: rgba(251, 250, 246, 0.82);
     -webkit-backdrop-filter: saturate(1.5) blur(12px);
     backdrop-filter: saturate(1.5) blur(12px);
     transition: border-color 160ms var(--curva);

@@ -5,7 +5,8 @@ import TarjetaExploracion from '../TarjetaExploracion.astro';
 import Destacado from '../Destacado.astro';
 import Icono from '../Icono.astro';
 import Camino from '../Camino.astro';
-import Banda from '../Banda.astro';
+import RelieveVivo from '../RelieveVivo.astro';
+import Pajaros from '../Pajaros.astro';
 import { CORREO } from '../../data/correo';
 import { t, rutas, cifra, type Lang } from '../../i18n/ui';
 
@@ -32,8 +33,7 @@ const idSobreMi = lang === 'es' ? 'sobre-mi' : 'about';
 ---
 
 <Base lang={lang} titulo="Miguel Ferreiro García" descripcion={p.descripcion} alterna={rutas.inicio[otro]} activa="inicio">
-  <section class="tira portada">
-    <Banda claves={p.claves} modo="portada" />
+  <section class="tira portada portada--relieves">
     <div class="contenedor pila pila--ancha limite">
       <h1>Miguel Ferreiro García</h1>
       <p class="lema">{p.lema}</p>
@@ -45,6 +45,7 @@ const idSobreMi = lang === 'es' ? 'sobre-mi' : 'about';
         <a class="boton boton--icono" href="#" data-u={CORREO.u} data-d={CORREO.d} aria-label={etiquetaCorreo} title={etiquetaCorreo}><Icono nombre="correo" /></a>
       </div>
     </div>
+    <RelieveVivo lang={lang} modo="portada" />
   </section>
 
   <section class="tira tira--papel" id={idHerramientas} aria-labelledby="herramientas-titulo">
@@ -86,11 +87,13 @@ const idSobreMi = lang === 'es' ? 'sobre-mi' : 'about';
     </div>
   </section>
 
-  <Banda claves={p.claves} modo="cierre" />
+  <Pajaros />
+  <RelieveVivo slot="pie" lang={lang} modo="cierre" />
 </Base>
 
 <style>
-  .portada { padding-block: clamp(64px, 9vw, 112px) clamp(56px, 7vw, 88px); }
+  .portada { padding-block: clamp(56px, 9vw, 128px) clamp(56px, 8vw, 116px); }
+  @media (min-width: 1101px) { .portada .contenedor > * { max-width: min(540px, 44vw); } }
 
   /* El fondo (Banda.astro) va detrás; el texto, encima */
   .portada { position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--borde); }
@@ -103,7 +106,7 @@ const idSobreMi = lang === 'es' ? 'sobre-mi' : 'about';
 
   /* Por debajo de 1100 px el fondo baja a una tira al pie: se le deja sitio */
   @media (max-width: 1100px) {
-    .portada { padding-bottom: 168px; }
+    .portada { padding-bottom: 40px; }
   }
 
   /* Entrada de la portada: una vez, al cargar */

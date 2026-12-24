@@ -24,7 +24,7 @@ const proyectos = defineCollection({
     url_repo: z.string().url().optional(),
     url_descarga: z.string().url().optional(),
     captura: z.string().optional(),
-    // id de una figura iso-glow en public/figuras/<id>.html
+    // id de una figura: public/figuras3d/<ave>/<id>.html
     figura: z.string().optional(),
     captura_alt: texto.optional(),
     inicio: z.number().optional(),

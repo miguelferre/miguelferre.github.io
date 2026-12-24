@@ -143,6 +143,30 @@
       - Mapbox GL JS, scrollytelling, ES and GL
       - 69 commits, solo, from ingestion to deployment on Pages
 
+- id: orcas
+  tipo: exploracion
+  nombre: Sociedades de orcas
+  sector: { es: Biodiversidad, en: Biodiversity }
+  pregunta:
+    es: ¿En qué se diferencian las orcas de cada mar?
+    en: How do orcas differ from sea to sea?
+  resumen:
+    es: >-
+      Un atlas interactivo con 52 fichas de poblaciones de orcas. Cuenta qué comen, por dónde se mueven, cuántas hay y qué las amenaza, con las fuentes enlazadas. El mapa une dos zonas solo si se ha visto a la misma orca en las dos o si el ADN indica que hubo cruce.
+    en: >-
+      An interactive atlas with 52 profiles of orca populations. It covers what they eat, where they move, how many there are and what threatens them, with linked sources. The map joins two areas only when the same orca has been recorded in both or when DNA points to interbreeding. In Spanish.
+  estado: live
+  url_live: https://claude.ai/artifact/1GtFNmtNPMSWDzWf46PUHG
+  captura: /capturas/orcas.webp
+  figura: orcas
+  captura_alt:
+    es: Globo del atlas de orcas, con las zonas coloreadas según la dieta y líneas blancas que unen unas zonas con otras
+    en: Globe from the orca atlas, with areas coloured by diet and white lines joining some areas to others
+  metricas:
+    - valor: "52"
+      etiqueta: { es: "fichas de poblaciones", en: "population profiles" }
+  inicio: 2026
+
 - id: madrid-hli
   tipo: exploracion
   nombre: Madrid Healthy Living Index
@@ -274,8 +298,8 @@
   nombre: Galicia en hexágonos
   sector: { es: Territorio, en: Territory }
   pregunta:
-    es: ¿Y si Galicia fuera un juego de estrategia?
-    en: What if Galicia were a strategy game?
+    es: Galicia en hexágonos
+    en: Galicia in hexagons
   resumen:
     es: >-
       Una adaptación de usaciv, de Andrej Karpathy, con datos públicos gallegos. Unos 11.400 hexágonos de 1 km con el relieve del IGN y el suelo de ESA WorldCover; las comarcas hacen de estados y los concellos de condados. Las lentes enseñan población, renta, trabajo, clima, incendios e inundación, y cada fuente tiene su licencia revisada.

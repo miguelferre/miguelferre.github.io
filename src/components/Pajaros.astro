@@ -1,0 +1,41 @@
+---
+// Nueve pájaros escondidos por la página. Al pulsar uno, la web, el relieve y las figuras pasan a sus colores.
+// Colores, sitio y tamaño de cada ave: src/data/pajaros.json. Figuras por ave: public/figuras3d/<ave>/.
+---
+<script>import '../pajaros/pajaros.js';</script>
+<style is:global>
+@property --acento{syntax:'<color>';inherits:true;initial-value:#263152}
+@property --acento-oscuro{syntax:'<color>';inherits:true;initial-value:#0B1331}
+@property --acento-suave{syntax:'<color>';inherits:true;initial-value:#EDEFF4}
+@property --acento-borde{syntax:'<color>';inherits:true;initial-value:#B9C0D0}
+@property --relieve-a{syntax:'<color>';inherits:true;initial-value:#80B0F8}
+@property --relieve-a-alta{syntax:'<color>';inherits:true;initial-value:#1758A5}
+@property --relieve-b{syntax:'<color>';inherits:true;initial-value:#EBD23C}
+@property --relieve-b-alta{syntax:'<color>';inherits:true;initial-value:#938D40}
+@property --relieve-c{syntax:'<color>';inherits:true;initial-value:#4680CA}
+@property --relieve-c-alta{syntax:'<color>';inherits:true;initial-value:#10325E}
+@property --relieve-d{syntax:'<color>';inherits:true;initial-value:#F2E280}
+@property --relieve-d-alta{syntax:'<color>';inherits:true;initial-value:#EBD23C}
+:root{transition:--relieve-a .5s,--relieve-a-alta .5s,--relieve-b .5s,--relieve-b-alta .5s,--relieve-c .5s,--relieve-c-alta .5s,--relieve-d .5s,--relieve-d-alta .5s,--acento .5s,--acento-oscuro .5s,--acento-suave .5s,--acento-borde .5s}
+html,body{overflow-x:clip}
+.pajaro{position:absolute;z-index:5;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:0}
+.pajaro::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.pajaro i{position:absolute;inset:0;display:block}
+.linea::after{content:'';position:absolute;z-index:-1;left:var(--ax);top:var(--ay);width:52%;height:5px;transform:translate(-50%,-55%);background:radial-gradient(closest-side,rgb(33 31 43/.34),transparent);pointer-events:none}
+.pajaro img{position:absolute;inset:0;width:100%;height:100%;transition:transform .16s ease-out}
+.pajaro .b{opacity:0}
+.pajaro:hover .con-b,.pajaro:focus-visible .con-b{opacity:0}
+.pajaro:hover .b,.pajaro:focus-visible .b{opacity:1}
+.asoma-arriba i,.asoma-lado i{overflow:hidden}
+.asoma-arriba img{transform:translateY(34%)}.asoma-lado img{transform:translateX(18%)}
+.asoma-arriba:hover img,.asoma-arriba:focus-visible img,.asoma-lado:hover img,.asoma-lado:focus-visible img{transform:none;transition-duration:.24s}
+.cuelga i{transform-origin:50% 0}.cuelga:hover i{animation:mece .9s ease-in-out infinite alternate}
+.vuela i{animation:planea 5s ease-in-out infinite alternate}
+.pajaro:focus-visible{outline:2px solid var(--acento);outline-offset:6px;border-radius:10px}
+.pajaro.salta i{animation:salta .42s ease-out}
+@keyframes salta{0%,100%{translate:0 0}35%{translate:0 -9px;rotate:-5deg}70%{translate:0 -2px;rotate:2deg}}
+@keyframes mece{from{rotate:-6deg}to{rotate:6deg}}
+@keyframes planea{from{translate:-5px 3px;rotate:-2deg}to{translate:6px -4px;rotate:2deg}}
+.cruce{transition:opacity .45s}
+@media (prefers-reduced-motion:reduce){:root,.pajaro img,.cruce{transition:none}.pajaro i,.pajaro.salta i,.cuelga:hover i{animation:none}}
+</style>

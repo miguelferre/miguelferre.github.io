@@ -15,22 +15,31 @@
 }
 
 :root {
-  --fondo: #f6f4ef;
+  --fondo: #FBFAF6;
   --papel: #ffffff;
-  --tinta: #1f1d2b;
-  --tinta-2: #35323f;
-  --tinta-3: #4d4a5c;
-  --borde: #ddd8ce;
-  --acento: #614bc1;
-  --acento-oscuro: #4a379c;
-  --acento-suave: #efecf9;
-  --acento-borde: #b9b3d9;
+  --tinta: #211F2B;
+  --tinta-2: #393643;
+  --tinta-3: #5F5C6C;
+  --borde: #DEDCE2;
+  --acento: #1758A5;
+  --acento-oscuro: #0E3A75;
+  --acento-suave: #E8F0FB;
+  --acento-borde: #A9C2E4;
+  /* Relieve de la portada y del pie: cuatro pares de la paleta, tono y tono de lo más alto (RelieveVivo.astro) */
+  --relieve-a: #80B0F8;
+  --relieve-a-alta: #1758A5;
+  --relieve-b: #EBD23C;
+  --relieve-b-alta: #938D40;
+  --relieve-c: #4680CA;
+  --relieve-c-alta: #10325E;
+  --relieve-d: #F2E280;
+  --relieve-d-alta: #EBD23C;
   --live-fondo: #e6f2ea;
   --live-texto: #1f5c38;
   --repo-fondo: #f3efe4;
   --repo-texto: #6b5a1e;
   --privado-fondo: #ebe9f0;
-  --privado-texto: #4d4a5c;
+  --privado-texto: #5F5C6C;
   --aviso-fondo: #fbf3e3;
   --aviso-borde: #e6d3a3;
   --aviso-texto: #5a4208;
@@ -40,7 +49,7 @@
   --margen: 24px;
   /* Movimiento (reglas-html, regla 7): entrada 80 / 160 / 240 ms; salida 60 / 120 / 160 ms */
   --curva: cubic-bezier(0.2, 0, 0, 1);
-  --sombra: 0 1px 2px rgba(31, 29, 43, 0.05), 0 10px 28px rgba(31, 29, 43, 0.09);
+  --sombra: 0 1px 2px rgba(33, 31, 43, 0.05), 0 10px 28px rgba(33, 31, 43, 0.09);
   /* Alto de la cabecera fija: lo usan los anclajes y los títulos que se quedan arriba */
   --alto-cabecera: 60px;
   /* «Sobre mí»: columna de títulos y hueco hasta la columna de texto */
@@ -56,7 +65,7 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--alto-cabecera) + 16px); }
 
-::selection { background: #d9d2f3; color: var(--tinta); }
+::selection { background: #CFE0FA; color: var(--tinta); }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 
 body {
@@ -208,7 +217,7 @@ p { margin: 0; text-wrap: pretty; }
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
-  background: #e8e4da;
+  background: #ECEBE8;
   border-bottom: 1px solid var(--borde);
 }
 
@@ -217,9 +226,9 @@ p { margin: 0; text-wrap: pretty; }
   align-items: center;
   justify-content: center;
   aspect-ratio: 16 / 10;
-  background: repeating-linear-gradient(135deg, #f1eee7 0 12px, #e8e4da 12px 24px);
+  background: repeating-linear-gradient(135deg, #F4F3F0 0 12px, #ECEBE8 12px 24px);
   border-bottom: 1px solid var(--borde);
-  color: #6b6878;
+  color: #616C79;
   font-size: 13px;
   font-weight: 500;
   text-align: center;
