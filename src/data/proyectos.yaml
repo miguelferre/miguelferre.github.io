@@ -217,25 +217,25 @@
       Una app que analiza el tiempo, el mar y la distancia, y te dice si hoy en Galicia toca playa o ruta por el monte, adaptándose a tus preferencias.
     en: >-
       An app that checks the weather, the sea and the distance, and tells you whether today in Galicia calls for the beach or a mountain hike, adapting to your preferences.
-  estado: repo
+  estado: live
+  url_live: https://miguelferre.github.io/praia-ou-montana/
   figura: praia-ou-montana
   metricas:
     - valor: "954"
       etiqueta: { es: "playas", en: "beaches" }
-  estado_nota: { es: "De momento, solo el código.", en: "For now, code only." }
   url_repo: https://github.com/miguelferre/praia-ou-montana
   inicio: 2026
   como:
     es:
-      - Astro, React y TypeScript; PWA bilingüe ES y GL
+      - Astro, React y TypeScript; web bilingüe ES y GL
       - "Ingesta en Python: IDE Galicia, OSM, Open-Meteo (meteo, mar, mareas, UV), PVGIS para el horizonte"
       - Tiempos de coche reales con OpenRouteService y OSRM
-      - Scoring ponderado explicable, 25 tests Vitest, CI en GitHub Actions
+      - Scoring ponderado explicable, 105 pruebas, CI en GitHub Actions
     en:
-      - Astro, React and TypeScript; bilingual PWA (ES and GL)
+      - Astro, React and TypeScript; bilingual website (ES and GL)
       - "Python ingestion: IDE Galicia, OSM, Open-Meteo (weather, sea, tides, UV), PVGIS for the horizon"
       - Real driving times with OpenRouteService and OSRM
-      - Explainable weighted scoring, 25 Vitest tests, CI on GitHub Actions
+      - Explainable weighted scoring, 105 tests, CI on GitHub Actions
 
 - id: climatch
   tipo: exploracion
@@ -250,7 +250,8 @@
     en: >-
       A comparator of cities by their climate. Pick up to four and see thermal comfort, rain, sunshine and pleasant days side by side, with a 2050 projection of the days above 32 °C.
   estado: live
-  url_live: https://climatch.app
+  url_live: https://miguelferre.github.io/climatch/
+  url_repo: https://github.com/miguelferre/climatch
   captura: /capturas/climatch.webp
   figura: climatch
   metricas:
@@ -261,16 +262,13 @@
     es:
       - TypeScript, Astro 5 y React 19 en islas; SVG propio con micro-módulos de d3
       - "Datos: Open-Meteo/ERA5 (2016-2025), CMIP6 con tres modelos y método delta, NOAA, Banco Mundial, OCDE, Ookla"
-      - Cloudflare Workers, Vitest y Playwright, accesibilidad comprobada con Axe
+      - GitHub Pages, Vitest y Playwright, accesibilidad comprobada con Axe
       - Bilingüe EN y ES, SEO programático, 8 ADRs
     en:
       - TypeScript, Astro 5 and React 19 islands; custom SVG with d3 micro-modules
       - "Data: Open-Meteo/ERA5 (2016-2025), CMIP6 with three models and the delta method, NOAA, World Bank, OECD, Ookla"
-      - Cloudflare Workers, Vitest and Playwright, accessibility checked with Axe
+      - GitHub Pages, Vitest and Playwright, accessibility checked with Axe
       - Bilingual EN and ES, programmatic SEO, 8 ADRs
-  nota_codigo:
-    es: El repositorio es privado; se enseña bajo petición.
-    en: The repository is private; available on request.
 
 - id: easimap
   tipo: exploracion
