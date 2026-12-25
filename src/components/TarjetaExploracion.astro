@@ -49,6 +49,7 @@ const lineas = lineasDe(d, lang);
         {lineas.map((l) => <div><dt>{l.rotulo}</dt><dd>{l.texto}</dd></div>)}
       </dl>
     ))}
+    {d.estado_nota && <p class="tarjeta__nota">{d.estado_nota[lang]}</p>}
     {(d.url_live || d.url_repo) && (
       <div class="botones tarjeta__botones">
         {d.url_live && <a class="boton boton--lleno" href={d.url_live} target="_blank" rel="noopener" aria-label={`${s.abrir} ${d.nombre}`}>{s.abrir}</a>}
@@ -90,6 +91,7 @@ const lineas = lineasDe(d, lang);
   /* Los botones van al pie aunque el texto de la tarjeta sea más corto que el de su vecina */
   .tarjeta__botones { margin-top: auto; padding-top: 6px; }
   .tarjeta__resumen { font-size: 14px; line-height: 1.55; color: var(--tinta-2); }
+  .tarjeta__nota { font-size: 13px; font-weight: 600; color: var(--tinta-2); }
 
   /* Líneas plegadas de la tarjeta compacta: el rótulo queda por encima del enlace que cubre la tarjeta */
   .tarjeta__mas { position: relative; z-index: 1; padding-top: 10px; border-top: 1px solid var(--borde); font-size: 13px; }

@@ -24,13 +24,13 @@
       Añade la capa humana, cómo cambia el trabajo de quien usa el modelo: si deja de contrastar
       lo que dice, cuántas veces lo corrige y la auditoría de la interacción. Está pensada
       para que la opere un asistente de IA por MCP, con 39 herramientas, y todo queda
-      registrado, identificando quién hace cada cosa. Herramienta local para Windows, sin código.
+      registrado con el nombre que declara quien actúa. Herramienta local para Windows, sin código.
     en: >-
       It measures quality, fairness across groups, drift and explainability for a model.
       It adds the human layer, how the work of whoever uses the model changes: whether they stop
       double-checking it, how often they correct it and an audit of the interaction. It is
-      built to be run by an AI assistant over MCP, with 39 tools, and everything is logged,
-      recording who did each thing. A local, no-code Windows tool.
+      built to be run by an AI assistant over MCP, with 39 tools, and everything is logged
+      under the name each user or agent declares. A local, no-code Windows tool.
   estado: repo
   url_repo: https://github.com/miguelferre/vigia
   url_descarga: https://github.com/miguelferre/vigia/releases/latest
@@ -222,7 +222,7 @@
   metricas:
     - valor: "954"
       etiqueta: { es: "playas", en: "beaches" }
-  estado_nota: { es: sin desplegar, en: not deployed }
+  estado_nota: { es: "De momento, solo el código.", en: "For now, code only." }
   url_repo: https://github.com/miguelferre/praia-ou-montana
   inicio: 2026
   como:
@@ -242,30 +242,30 @@
   nombre: Climatch
   sector: { es: Clima, en: Climate }
   pregunta:
-    es: ¿Qué ciudad tiene mi clima, hoy y en 2050?
-    en: Which city has my climate, today and in 2050?
+    es: ¿En qué se diferencia el clima de las ciudades que elijas, hoy y en 2050?
+    en: How does the climate of the cities you choose differ, today and in 2050?
   resumen:
     es: >-
-      Un comparador de ciudades según su clima, con las previsiones de futuro incluidas, para saber qué ciudades se adaptan mejor a tus gustos.
+      Un comparador de ciudades según su clima. Eliges hasta cuatro y ves lado a lado la sensación térmica, la lluvia, el sol y los días agradables, con una proyección a 2050 de los días de más de 32 °C.
     en: >-
-      A comparator of cities by their climate, future projections included, to find out which cities best suit your tastes.
+      A comparator of cities by their climate. Pick up to four and see thermal comfort, rain, sunshine and pleasant days side by side, with a 2050 projection of the days above 32 °C.
   estado: live
   url_live: https://climatch.app
   captura: /capturas/climatch.webp
   figura: climatch
   metricas:
-    - valor: "86"
-      etiqueta: { es: "años de clima ERA5", en: "years of ERA5 climate" }
+    - valor: "10"
+      etiqueta: { es: "años de clima ERA5 por ciudad (2016-2025)", en: "years of ERA5 climate per city (2016-2025)" }
   inicio: 2026
   como:
     es:
       - TypeScript, Astro 5 y React 19 en islas; SVG propio con micro-módulos de d3
-      - "Datos: Open-Meteo/ERA5 (1940-2025), CMIP6 con tres modelos y método delta, NOAA, Banco Mundial, OCDE, Ookla"
+      - "Datos: Open-Meteo/ERA5 (2016-2025), CMIP6 con tres modelos y método delta, NOAA, Banco Mundial, OCDE, Ookla"
       - Cloudflare Workers, Vitest y Playwright, accesibilidad comprobada con Axe
       - Bilingüe EN y ES, SEO programático, 8 ADRs
     en:
       - TypeScript, Astro 5 and React 19 islands; custom SVG with d3 micro-modules
-      - "Data: Open-Meteo/ERA5 (1940-2025), CMIP6 with three models and the delta method, NOAA, World Bank, OECD, Ookla"
+      - "Data: Open-Meteo/ERA5 (2016-2025), CMIP6 with three models and the delta method, NOAA, World Bank, OECD, Ookla"
       - Cloudflare Workers, Vitest and Playwright, accessibility checked with Axe
       - Bilingual EN and ES, programmatic SEO, 8 ADRs
   nota_codigo:
