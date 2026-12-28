@@ -39,30 +39,25 @@
   captura_alt:
     es: Cuadro de mando de Vigía con datos sintéticos
     en: Vigía dashboard with synthetic data
-  metricas:
-    - valor: "39"
-      etiqueta: { es: "herramientas MCP", en: "MCP tools" }
-    - valor: "3"
-      etiqueta: { es: "tipos de tarea", en: "task types" }
-    - valor: "7"
-      etiqueta: { es: "plantillas sintéticas", en: "synthetic templates" }
 
 - id: curso
   tipo: herramienta
   nombre: Seguridad y gobernanza de la IA
   sector: { es: Seguridad de la IA, en: AI safety }
   pregunta:
-    es: Un curso de seguridad y gobernanza de la IA, en español.
-    en: An AI safety and governance course, in Spanish.
+    es: Qué puede salir mal con la IA y cómo vigilarla, explicado en español.
+    en: What can go wrong with AI and how to monitor it, taught in Spanish.
   resumen:
     es: >-
       Adapta al español el libro y el curso de seguridad de la IA del Center for AI Safety
       (CAIS). Añade casos de sanidad y un módulo de monitorización con Vigía
-      como laboratorio. El curso entero se sigue desde el navegador, sin instalar nada.
+      como laboratorio. Son 57 lecciones y 75 simuladores, unas 40 horas de estudio.
+      El curso entero se sigue desde el navegador, sin instalar nada.
     en: >-
       A Spanish adaptation of the AI safety book and course by the Center for AI Safety
       (CAIS). It adds healthcare cases and a monitoring module with
-      Vigía as the lab. The whole course runs in the browser, with nothing to install.
+      Vigía as the lab. It has 57 lessons and 75 simulators, about 40 hours of study.
+      The whole course runs in the browser, with nothing to install.
   estado: live
   url_live: https://miguelferre.github.io/curso-seguridad-y-gobernanza-ia/
   url_repo: https://github.com/miguelferre/curso-seguridad-y-gobernanza-ia
@@ -71,13 +66,6 @@
   captura_alt:
     es: Portada del curso de seguridad y gobernanza de la IA
     en: Home page of the AI safety and governance course
-  metricas:
-    - valor: "57"
-      etiqueta: { es: "lecciones", en: "lessons" }
-    - valor: "75"
-      etiqueta: { es: "simuladores", en: "simulators" }
-    - valor: "≈40 h"
-      etiqueta: { es: "de estudio", en: "of study" }
   nota_codigo:
     es: Reproduced with permission of Center for AI Safety, Inc.
     en: Reproduced with permission of Center for AI Safety, Inc.
