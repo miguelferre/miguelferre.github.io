@@ -19,16 +19,24 @@ const otro: Lang = lang === 'es' ? 'en' : 'es';
 const herramientas = await getCollection('proyectos', (e) => e.data.tipo === 'herramienta');
 
 const exploraciones = await getCollection('proyectos', (e) => e.data.tipo === 'exploracion');
-// Tamaño de cada tarjeta según cuántas hay, para que la rejilla de seis columnas cierre sin huecos:
-// 8 → 2 grandes y 6 compactas; 9 → 1 ancha, 2 grandes y 6; 10 → 4 grandes y 6; 11 → 2 y 9.
+// Tamaño de cada tarjeta según cuántas hay en su sección, para que la rejilla de seis columnas cierre sin huecos:
+// 4 → 4 grandes; 6 → 1 ancha, 2 grandes y 3 compactas; 8 → 2 y 6; 9 → 1, 2 y 6; 10 → 4 y 6.
 // Las grandes son las primeras del orden de proyectos.yaml.
-const resto = exploraciones.length % 3;
-const anchas = resto === 0 ? 1 : 0;
-const grandes = resto === 1 ? 4 : 2;
-const tamano = (i: number) => (i < anchas ? 'ancha' : i < anchas + grandes ? 'grande' : 'compacta');
+const conTamano = (seccion: 'naturaleza' | 'otras') => {
+  const lista = exploraciones.filter((e) => e.data.seccion === seccion);
+  const resto = lista.length % 3;
+  const anchas = resto === 0 ? 1 : 0;
+  const grandes = resto === 1 ? 4 : 2;
+  return lista.map((proyecto, i) => ({
+    proyecto,
+    tamano: i < anchas ? ('ancha' as const) : i < anchas + grandes ? ('grande' as const) : ('compacta' as const),
+  }));
+};
 const etiquetaCorreo = lang === 'es' ? 'Correo' : 'Email';
 const idHerramientas = lang === 'es' ? 'herramientas' : 'tools';
 const idExploraciones = lang === 'es' ? 'exploraciones' : 'explorations';
+// La sección de naturaleza conserva el ancla de siempre: es la primera de las dos exploraciones
+const idOtras = lang === 'es' ? 'otras-exploraciones' : 'other-explorations';
 const idSobreMi = lang === 'es' ? 'sobre-mi' : 'about';
 ---
 
@@ -60,7 +68,19 @@ const idSobreMi = lang === 'es' ? 'sobre-mi' : 'about';
     </div>
   </section>
 
-  <section class="tira" id={idExploraciones} aria-labelledby="exploraciones-titulo">
+  <section class="tira" id={idExploraciones} aria-labelledby="naturaleza-titulo">
+    <div class="contenedor pila pila--ancha">
+      <div class="pila limite">
+        <span class="entradilla">{p.naturalezaEntradilla}</span>
+        <h2 id="naturaleza-titulo">{p.naturalezaTitulo}</h2>
+      </div>
+      <div class="rejilla rejilla--2 rejilla--exploraciones">
+        {conTamano('naturaleza').map(({ proyecto, tamano }) => <TarjetaExploracion lang={lang} proyecto={proyecto} tamano={tamano} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="tira tira--papel" id={idOtras} data-menu={idExploraciones} aria-labelledby="exploraciones-titulo">
     <div class="contenedor pila pila--ancha">
       <div class="pila limite">
         <span class="entradilla">{p.exploracionesEntradilla}</span>
@@ -68,12 +88,12 @@ const idSobreMi = lang === 'es' ? 'sobre-mi' : 'about';
         <p class="subtitulo" style="font-size: 16px;">{p.exploracionesTexto}</p>
       </div>
       <div class="rejilla rejilla--2 rejilla--exploraciones">
-        {exploraciones.map((e, i) => <TarjetaExploracion lang={lang} proyecto={e} tamano={tamano(i)} />)}
+        {conTamano('otras').map(({ proyecto, tamano }) => <TarjetaExploracion lang={lang} proyecto={proyecto} tamano={tamano} />)}
       </div>
     </div>
   </section>
 
-  <section class="tira tira--papel sobre-mi" id={idSobreMi} aria-labelledby="sobre-mi-titulo">
+  <section class="tira sobre-mi" id={idSobreMi} aria-labelledby="sobre-mi-titulo">
     <div class="contenedor pila pila--ancha">
       <span class="entradilla">{p.sobreMiEntradilla}</span>
       <h2 id="sobre-mi-titulo">{p.sobreMiTitulo}</h2>

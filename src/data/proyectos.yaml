@@ -5,6 +5,8 @@
 # Los textos van en los dos idiomas: { es: ..., en: ... }.
 #
 # tipo: herramienta (bloque destacado en la portada) | exploracion (tarjeta)
+# seccion (solo exploraciones): naturaleza | otras. Dentro de cada una manda el orden de este fichero:
+#   las primeras salen en grande.
 #
 # estado: live | repo | privado
 #   live    -> hay producto desplegado (url_live obligatoria)
@@ -70,29 +72,37 @@
     es: Reproduced with permission of Center for AI Safety, Inc.
     en: Reproduced with permission of Center for AI Safety, Inc.
 
-- id: wikinatu
+- id: prados-do-courel
   tipo: exploracion
-  nombre: WikiNatu
-  sector: { es: Biodiversidad, en: Biodiversity }
+  seccion: naturaleza
+  nombre: Prados do Courel
+  sector: { es: Prados y mariposas, en: Meadows and butterflies }
   pregunta:
-    es: ¿Qué especies me encontraré en mi ruta?
-    en: Which species will I find on my route?
+    es: ¿Qué le pasa a un prado cuando nadie lo mira?
+    en: What happens to a meadow when nobody is watching?
   resumen:
     es: >-
-      Una web que cruza una ruta GPX con las observaciones de iNaturalist y te da lo que vive junto al camino. Lo enseña en un mapa, en un cuadro de la naturaleza al modo de Humboldt, con cada especie a su altura, y en una guía en PDF configurable para llevar en la mochila. El GPX no sale de tu navegador.
+      Un borrador de mapa de los prados de Folgoso do Courel: en cuadros de 1 km se ve el verdor de marzo a noviembre de 2026, medido desde satélite, y las mariposas de pastos citadas. Trae tres rutas de unos 2 km para salir a contarlas. En castellano y gallego.
     en: >-
-      A website that crosses a GPX route with iNaturalist observations and gives you what lives along the path. It shows it on a map, in a nature plate in the manner of Humboldt, with each species at its height, and in a configurable PDF guide to carry in your backpack. The GPX never leaves your browser.
+      A draft map of the meadows of Folgoso do Courel: 1 km squares show how green they were from March to November 2026, as measured from satellite, and which grassland butterflies are on record. It has three routes of about 2 km to go out and count them. In Spanish and Galician.
   estado: live
-  url_live: https://miguelferre.github.io/wikinatu/
-  url_repo: https://github.com/miguelferre/wikinatu
-  figura: wikinatu
+  url_live: https://miguelferre.github.io/prados-do-courel/
+  url_repo: https://github.com/miguelferre/prados-do-courel
+  captura: /capturas/prados-do-courel.webp
+  # Figura 3D pendiente. Para activarla, copiar en cada public/figuras3d/<ave>/ (las nueve aves)
+  # prados-do-courel.html, -720.mp4, -1200.mp4, -fija-720.webp y -fija-1200.webp, y quitar el # :
+  # figura: prados-do-courel
+  captura_alt:
+    es: Mapa de Folgoso do Courel dividido en cuadros de 1 km, con el verdor de los prados en mayo de 2026
+    en: Map of Folgoso do Courel split into 1 km squares, showing how green the meadows were in May 2026
   metricas:
-    - valor: "189"
-      etiqueta: { es: "especies en la ruta de ejemplo", en: "species on the example route" }
+    - valor: "16"
+      etiqueta: { es: "de las 17 mariposas de pastos, citadas", en: "of the 17 grassland butterflies on record" }
   inicio: 2026
 
 - id: storymap-incendios
   tipo: exploracion
+  seccion: naturaleza
   nombre: Storymap incendios Galicia 2025
   sector: { es: Incendios forestales, en: Wildfires }
   pregunta:
@@ -131,8 +141,31 @@
       - Mapbox GL JS, scrollytelling, ES and GL
       - 69 commits, solo, from ingestion to deployment on Pages
 
+- id: wikinatu
+  tipo: exploracion
+  seccion: naturaleza
+  nombre: WikiNatu
+  sector: { es: Biodiversidad, en: Biodiversity }
+  pregunta:
+    es: ¿Qué especies me encontraré en mi ruta?
+    en: Which species will I find on my route?
+  resumen:
+    es: >-
+      Una web que cruza una ruta GPX con las observaciones de iNaturalist y te da lo que vive junto al camino. Lo enseña en un mapa, en un cuadro de la naturaleza al modo de Humboldt, con cada especie a su altura, y en una guía en PDF configurable para llevar en la mochila. El GPX no sale de tu navegador.
+    en: >-
+      A website that crosses a GPX route with iNaturalist observations and gives you what lives along the path. It shows it on a map, in a nature plate in the manner of Humboldt, with each species at its height, and in a configurable PDF guide to carry in your backpack. The GPX never leaves your browser.
+  estado: live
+  url_live: https://miguelferre.github.io/wikinatu/
+  url_repo: https://github.com/miguelferre/wikinatu
+  figura: wikinatu
+  metricas:
+    - valor: "189"
+      etiqueta: { es: "especies en la ruta de ejemplo", en: "species on the example route" }
+  inicio: 2026
+
 - id: orcas
   tipo: exploracion
+  seccion: naturaleza
   nombre: Sociedades de orcas
   sector: { es: Biodiversidad, en: Biodiversity }
   pregunta:
@@ -155,8 +188,54 @@
       etiqueta: { es: "fichas de poblaciones", en: "population profiles" }
   inicio: 2026
 
+- id: mapas
+  tipo: exploracion
+  seccion: naturaleza
+  nombre: Mapas
+  sector: { es: Cartografía, en: Cartography }
+  pregunta:
+    es: ¿Qué forma crea el agua cuando la dibujas con datos?
+    en: What shapes does water make when you draw it with data?
+  resumen:
+    es: >-
+      Una galería de siete mapas. Cinco son de agua y dos, de Galicia en relieve. Ríos dibujados como modelos de elevación relativa (REM), que quitan la pendiente del valle y dejan ver el cauce; una ría de tierra y mar con LiDAR y batimetría; y la misma ría sobre una carta náutica de 1838. Cada mapa dice de qué datos sale y con qué licencia.
+    en: >-
+      A gallery of seven maps. Five are of water and two of Galicia in relief. Rivers drawn as relative elevation models (REM), which remove the slope of the valley so the channels show; a ria of land and sea from LiDAR and bathymetry; and the same ria on an 1838 nautical chart. Each map says which data it comes from and under which licence.
+  estado: live
+  url_live: https://miguelferre.github.io/mapas/
+  url_repo: https://github.com/miguelferre/mapas
+  figura: mapas
+  metricas:
+    - valor: "5"
+      etiqueta: { es: "mapas de ríos y rías", en: "maps of rivers and rias" }
+  inicio: 2024
+
+- id: galiciaciv
+  tipo: exploracion
+  seccion: naturaleza
+  nombre: Galicia en hexágonos
+  sector: { es: Territorio, en: Territory }
+  pregunta:
+    es: Galicia en hexágonos
+    en: Galicia in hexagons
+  resumen:
+    es: >-
+      Una adaptación de usaciv, de Andrej Karpathy, con datos públicos gallegos. Unos 11.400 hexágonos de 1 km con el relieve del IGN y el suelo de ESA WorldCover; las comarcas hacen de estados y los concellos de condados. Las lentes enseñan población, renta, trabajo, clima, incendios e inundación, y cada fuente tiene su licencia revisada.
+    en: >-
+      An adaptation of Andrej Karpathy's usaciv with Galician open data. About 11,400 hexagons of 1 km with IGN terrain and ESA WorldCover land cover; comarcas act as states and municipalities as counties. The lenses show population, income, work, climate, wildfires and floods, and each source has its licence checked.
+  estado: live
+  url_live: https://miguelferre.github.io/galiciaciv/
+  url_repo: https://github.com/miguelferre/galiciaciv
+  captura: /capturas/galiciaciv.webp
+  figura: galiciaciv
+  metricas:
+    - valor: "34"
+      etiqueta: { es: "lentes con datos públicos", en: "lenses with open data" }
+  inicio: 2026
+
 - id: madrid-hli
   tipo: exploracion
+  seccion: otras
   nombre: Madrid Healthy Living Index
   sector: { es: Salud urbana, en: Urban health }
   pregunta:
@@ -193,40 +272,9 @@
       - The 3-30-300 rule for access to urban green
       - shinylive (WebAssembly) dashboard served from GitHub Pages
 
-- id: praia-ou-montana
-  tipo: exploracion
-  nombre: Praia ou montaña
-  sector: { es: Ocio al aire libre, en: Outdoor leisure }
-  pregunta:
-    es: ¿Día de playa o ruta por el monte hoy en Galicia?
-    en: Beach day or mountain hike today in Galicia?
-  resumen:
-    es: >-
-      Una app que analiza el tiempo, el mar y la distancia, y te dice si hoy en Galicia toca playa o ruta por el monte, adaptándose a tus preferencias.
-    en: >-
-      An app that checks the weather, the sea and the distance, and tells you whether today in Galicia calls for the beach or a mountain hike, adapting to your preferences.
-  estado: live
-  url_live: https://miguelferre.github.io/praia-ou-montana/
-  figura: praia-ou-montana
-  metricas:
-    - valor: "954"
-      etiqueta: { es: "playas", en: "beaches" }
-  url_repo: https://github.com/miguelferre/praia-ou-montana
-  inicio: 2026
-  como:
-    es:
-      - Astro, React y TypeScript; web bilingüe ES y GL
-      - "Ingesta en Python: IDE Galicia, OSM, Open-Meteo (meteo, mar, mareas, UV), PVGIS para el horizonte"
-      - Tiempos de coche reales con OpenRouteService y OSRM
-      - Scoring ponderado explicable, 105 pruebas, CI en GitHub Actions
-    en:
-      - Astro, React and TypeScript; bilingual website (ES and GL)
-      - "Python ingestion: IDE Galicia, OSM, Open-Meteo (weather, sea, tides, UV), PVGIS for the horizon"
-      - Real driving times with OpenRouteService and OSRM
-      - Explainable weighted scoring, 105 tests, CI on GitHub Actions
-
 - id: climatch
   tipo: exploracion
+  seccion: otras
   nombre: Climatch
   sector: { es: Clima, en: Climate }
   pregunta:
@@ -258,8 +306,42 @@
       - GitHub Pages, Vitest and Playwright, accessibility checked with Axe
       - Bilingual EN and ES, programmatic SEO, 8 ADRs
 
+- id: praia-ou-montana
+  tipo: exploracion
+  seccion: otras
+  nombre: Praia ou montaña
+  sector: { es: Ocio al aire libre, en: Outdoor leisure }
+  pregunta:
+    es: ¿Día de playa o ruta por el monte hoy en Galicia?
+    en: Beach day or mountain hike today in Galicia?
+  resumen:
+    es: >-
+      Una app que analiza el tiempo, el mar y la distancia, y te dice si hoy en Galicia toca playa o ruta por el monte, adaptándose a tus preferencias.
+    en: >-
+      An app that checks the weather, the sea and the distance, and tells you whether today in Galicia calls for the beach or a mountain hike, adapting to your preferences.
+  estado: live
+  url_live: https://miguelferre.github.io/praia-ou-montana/
+  figura: praia-ou-montana
+  metricas:
+    - valor: "954"
+      etiqueta: { es: "playas", en: "beaches" }
+  url_repo: https://github.com/miguelferre/praia-ou-montana
+  inicio: 2026
+  como:
+    es:
+      - Astro, React y TypeScript; web bilingüe ES y GL
+      - "Ingesta en Python: IDE Galicia, OSM, Open-Meteo (meteo, mar, mareas, UV), PVGIS para el horizonte"
+      - Tiempos de coche reales con OpenRouteService y OSRM
+      - Scoring ponderado explicable, 105 pruebas, CI en GitHub Actions
+    en:
+      - Astro, React and TypeScript; bilingual website (ES and GL)
+      - "Python ingestion: IDE Galicia, OSM, Open-Meteo (weather, sea, tides, UV), PVGIS for the horizon"
+      - Real driving times with OpenRouteService and OSRM
+      - Explainable weighted scoring, 105 tests, CI on GitHub Actions
+
 - id: easimap
   tipo: exploracion
+  seccion: otras
   nombre: EASiMap
   sector: { es: Estructura de proteínas, en: Protein structure }
   pregunta:
@@ -278,46 +360,3 @@
     - valor: "309"
       etiqueta: { es: "estructuras del PDB en 5 familias", en: "PDB structures in 5 families" }
   inicio: 2026
-
-- id: galiciaciv
-  tipo: exploracion
-  nombre: Galicia en hexágonos
-  sector: { es: Territorio, en: Territory }
-  pregunta:
-    es: Galicia en hexágonos
-    en: Galicia in hexagons
-  resumen:
-    es: >-
-      Una adaptación de usaciv, de Andrej Karpathy, con datos públicos gallegos. Unos 11.400 hexágonos de 1 km con el relieve del IGN y el suelo de ESA WorldCover; las comarcas hacen de estados y los concellos de condados. Las lentes enseñan población, renta, trabajo, clima, incendios e inundación, y cada fuente tiene su licencia revisada.
-    en: >-
-      An adaptation of Andrej Karpathy's usaciv with Galician open data. About 11,400 hexagons of 1 km with IGN terrain and ESA WorldCover land cover; comarcas act as states and municipalities as counties. The lenses show population, income, work, climate, wildfires and floods, and each source has its licence checked.
-  estado: live
-  url_live: https://miguelferre.github.io/galiciaciv/
-  url_repo: https://github.com/miguelferre/galiciaciv
-  captura: /capturas/galiciaciv.webp
-  figura: galiciaciv
-  metricas:
-    - valor: "34"
-      etiqueta: { es: "lentes con datos públicos", en: "lenses with open data" }
-  inicio: 2026
-
-- id: mapas
-  tipo: exploracion
-  nombre: Mapas
-  sector: { es: Cartografía, en: Cartography }
-  pregunta:
-    es: ¿Qué forma crea el agua cuando la dibujas con datos?
-    en: What shapes does water make when you draw it with data?
-  resumen:
-    es: >-
-      Una galería de siete mapas. Cinco son de agua y dos, de Galicia en relieve. Ríos dibujados como modelos de elevación relativa (REM), que quitan la pendiente del valle y dejan ver el cauce; una ría de tierra y mar con LiDAR y batimetría; y la misma ría sobre una carta náutica de 1838. Cada mapa dice de qué datos sale y con qué licencia.
-    en: >-
-      A gallery of seven maps. Five are of water and two of Galicia in relief. Rivers drawn as relative elevation models (REM), which remove the slope of the valley so the channels show; a ria of land and sea from LiDAR and bathymetry; and the same ria on an 1838 nautical chart. Each map says which data it comes from and under which licence.
-  estado: live
-  url_live: https://miguelferre.github.io/mapas/
-  url_repo: https://github.com/miguelferre/mapas
-  figura: mapas
-  metricas:
-    - valor: "5"
-      etiqueta: { es: "mapas de ríos y rías", en: "maps of rivers and rias" }
-  inicio: 2024

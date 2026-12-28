@@ -13,6 +13,8 @@ const proyectos = defineCollection({
   }),
   schema: z.object({
     tipo: z.enum(['herramienta', 'exploracion']),
+    // en qué sección de la portada sale una exploración
+    seccion: z.enum(['naturaleza', 'otras']).default('otras'),
     nombre: z.string(),
     pregunta: texto,
     resumen: texto,

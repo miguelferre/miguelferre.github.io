@@ -103,12 +103,16 @@ const enlaces = [
   // Cada sección se empareja con el enlace de su ancla; la portada, con el enlace sin ancla.
   const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.menu a:not(.idioma)')];
   const secciones = [...document.querySelectorAll<HTMLElement>('main > section')];
-  const enlaceDe = (s: Element) => enlaces.find((a) => (s.id ? a.hash === '#' + s.id : !a.hash));
+  // Una sección sin enlace propio dice en data-menu a cuál pertenece
+  const enlaceDe = (s: HTMLElement) => {
+    const id = s.dataset.menu ?? s.id;
+    return enlaces.find((a) => (id ? a.hash === '#' + id : !a.hash));
+  };
   if (enlaces.length && secciones.length) {
     const espia = new IntersectionObserver((entradas) => {
       for (const e of entradas) {
         if (!e.isIntersecting) continue;
-        const activo = enlaceDe(e.target);
+        const activo = enlaceDe(e.target as HTMLElement);
         if (!activo) continue;
         enlaces.forEach((a) => (a === activo ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
       }

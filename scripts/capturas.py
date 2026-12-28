@@ -17,6 +17,7 @@ OBJETIVOS = {
     "madrid-hli": ("https://miguelferre.github.io/Madrid_HLI/", 20000),
     "climatch": ("https://climatch.app/", 5000),
     "galiciaciv": ("https://miguelferre.github.io/galiciaciv/", 8000),
+    "prados-do-courel": ("https://miguelferre.github.io/prados-do-courel/", 8000),
 }
 
 
