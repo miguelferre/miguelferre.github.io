@@ -89,15 +89,15 @@
   url_live: https://miguelferre.github.io/prados-do-courel/
   url_repo: https://github.com/miguelferre/prados-do-courel
   captura: /capturas/prados-do-courel.webp
-  # Figura 3D pendiente. Para activarla, copiar en cada public/figuras3d/<ave>/ (las nueve aves)
-  # prados-do-courel.html, -720.mp4, -1200.mp4, -fija-720.webp y -fija-1200.webp, y quitar el # :
-  # figura: prados-do-courel
+  # Falta la figura en ocho aves: en cada public/figuras3d/<ave>/ hacen falta
+  # prados-do-courel.html, -720.mp4, -1200.mp4, -fija-720.webp y -fija-1200.webp. Sin ellas no se publica.
+  figura: prados-do-courel
   captura_alt:
     es: Mapa de Folgoso do Courel dividido en cuadros de 1 km, con el verdor de los prados en mayo de 2026
     en: Map of Folgoso do Courel split into 1 km squares, showing how green the meadows were in May 2026
   metricas:
     - valor: "16"
-      etiqueta: { es: "de las 17 mariposas de pastos, citadas", en: "of the 17 grassland butterflies on record" }
+      etiqueta: { es: "de 17 mariposas de pastos ya se han visto allí", en: "of 17 grassland butterflies have been recorded there" }
   inicio: 2026
 
 - id: storymap-incendios
