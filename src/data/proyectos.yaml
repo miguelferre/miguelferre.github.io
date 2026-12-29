@@ -89,8 +89,6 @@
   url_live: https://miguelferre.github.io/prados-do-courel/
   url_repo: https://github.com/miguelferre/prados-do-courel
   captura: /capturas/prados-do-courel.webp
-  # Falta la figura en ocho aves: en cada public/figuras3d/<ave>/ hacen falta
-  # prados-do-courel.html, -720.mp4, -1200.mp4, -fija-720.webp y -fija-1200.webp. Sin ellas no se publica.
   figura: prados-do-courel
   captura_alt:
     es: Mapa de Folgoso do Courel dividido en cuadros de 1 km, con el verdor de los prados en mayo de 2026
